@@ -2,6 +2,8 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>ARENA — Made by İshak</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;700&display=swap');
@@ -12,22 +14,18 @@ body{background:#0a0a0a;font-family:'Oswald',sans-serif;overflow:hidden;user-sel
 .gbg::before{content:'';position:absolute;inset:0;pointer-events:none;
   background:repeating-linear-gradient(0deg,transparent,transparent 40px,rgba(201,168,76,.03) 40px,rgba(201,168,76,.03) 41px),
   repeating-linear-gradient(90deg,transparent,transparent 40px,rgba(201,168,76,.03) 40px,rgba(201,168,76,.03) 41px);}
+.wm{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-family:'Bebas Neue',sans-serif;
+  font-size:12px;color:rgba(201,168,76,.3);letter-spacing:5px;z-index:9999;pointer-events:none;white-space:nowrap;}
 
-/* WATERMARK - always visible, cannot be removed */
-.watermark{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);
-  font-family:'Bebas Neue',sans-serif;font-size:13px;color:rgba(201,168,76,.35);
-  letter-spacing:5px;z-index:9999;pointer-events:none;white-space:nowrap;}
-
-/* MAIN MENU */
+/* MAIN */
 #sMain{background:radial-gradient(ellipse at center,#1c0b00,#070707);}
 .mTitle{font-family:'Bebas Neue',sans-serif;font-size:82px;color:#c9a84c;letter-spacing:12px;
   text-shadow:0 0 60px rgba(201,168,76,.8);animation:pulse 3s ease-in-out infinite;position:relative;z-index:1;}
 @keyframes pulse{0%,100%{text-shadow:0 0 40px rgba(201,168,76,.6);}50%{text-shadow:0 0 100px rgba(201,168,76,1);}}
 .mSub{font-size:11px;color:rgba(201,168,76,.4);letter-spacing:8px;margin-bottom:44px;position:relative;z-index:1;}
 .mGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:420px;position:relative;z-index:1;}
-.mBtn{padding:15px 0;background:transparent;border:1.5px solid rgba(201,168,76,.35);
-  color:rgba(201,168,76,.75);font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:4px;
-  cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.mBtn{padding:15px 0;background:transparent;border:1.5px solid rgba(201,168,76,.35);color:rgba(201,168,76,.75);
+  font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:4px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
 .mBtn::before{content:'';position:absolute;inset:0;background:#c9a84c;transform:translateX(-101%);transition:transform .2s;}
 .mBtn:hover::before{transform:translateX(0);}
 .mBtn:hover{color:#000;}
@@ -36,20 +34,17 @@ body{background:#0a0a0a;font-family:'Oswald',sans-serif;overflow:hidden;user-sel
   color:#f1c40f;letter-spacing:3px;z-index:2;display:flex;align-items:center;gap:7px;}
 .hint{margin-top:28px;font-size:10px;color:rgba(255,255,255,.2);letter-spacing:3px;position:relative;z-index:1;}
 .hint b{color:rgba(201,168,76,.5);}
-.madeBy{position:absolute;bottom:36px;font-family:'Bebas Neue',sans-serif;font-size:14px;
-  color:rgba(201,168,76,.4);letter-spacing:6px;z-index:1;}
+.madeBy{position:absolute;bottom:36px;font-family:'Bebas Neue',sans-serif;font-size:14px;color:rgba(201,168,76,.4);letter-spacing:6px;z-index:1;}
 
-/* CHARACTER SCREEN */
+/* CHAR SCREEN */
 #sChar{background:radial-gradient(ellipse at 30% 50%,#080e18,#060609);}
 .charLayout{display:flex;gap:40px;align-items:flex-start;position:relative;z-index:1;max-height:90vh;overflow-y:auto;}
 #charCanvas{border:1px solid rgba(100,160,255,.15);border-radius:6px;flex-shrink:0;}
 .charPanel{width:430px;}
-.cSecTitle{font-family:'Bebas Neue',sans-serif;font-size:12px;color:rgba(100,180,255,.5);
-  letter-spacing:5px;margin:16px 0 7px;}
+.cT{font-family:'Bebas Neue',sans-serif;font-size:12px;color:rgba(100,180,255,.5);letter-spacing:5px;margin:16px 0 7px;}
 .cRow{display:flex;gap:7px;flex-wrap:wrap;}
-.cBtn{padding:7px 12px;background:rgba(255,255,255,.03);border:1px solid rgba(100,160,255,.16);
-  border-radius:3px;color:rgba(255,255,255,.6);font-family:'Oswald',sans-serif;font-size:12px;
-  letter-spacing:1px;cursor:pointer;transition:all .16s;}
+.cBtn{padding:7px 12px;background:rgba(255,255,255,.03);border:1px solid rgba(100,160,255,.16);border-radius:3px;
+  color:rgba(255,255,255,.6);font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:1px;cursor:pointer;transition:all .16s;}
 .cBtn:hover{border-color:rgba(100,180,255,.5);color:#fff;background:rgba(100,180,255,.07);}
 .cBtn.sel{border-color:#4fc3f7;color:#4fc3f7;background:rgba(79,195,247,.1);}
 .cBtn.none.sel{border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.35);background:transparent;}
@@ -58,8 +53,8 @@ body{background:#0a0a0a;font-family:'Oswald',sans-serif;overflow:hidden;user-sel
 .skinDot:hover{transform:scale(1.15);}
 .skinDot.sel{border-color:#4fc3f7;box-shadow:0 0 10px rgba(79,195,247,.4);}
 .charNav{display:flex;gap:12px;margin-top:22px;}
-.cNav{padding:11px 24px;background:transparent;border:1.5px solid rgba(255,255,255,.18);
-  color:rgba(255,255,255,.55);font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:4px;cursor:pointer;transition:all .2s;}
+.cNav{padding:11px 24px;background:transparent;border:1.5px solid rgba(255,255,255,.18);color:rgba(255,255,255,.55);
+  font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:4px;cursor:pointer;transition:all .2s;}
 .cNav:hover{background:rgba(255,255,255,.06);}
 .cNav.p{border-color:#4fc3f7;color:#4fc3f7;}
 .cNav.p:hover{background:rgba(79,195,247,.09);}
@@ -67,15 +62,14 @@ body{background:#0a0a0a;font-family:'Oswald',sans-serif;overflow:hidden;user-sel
 /* SHOP */
 #sShop{background:radial-gradient(ellipse at center,#0a0800,#080808);}
 .shopGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:640px;position:relative;z-index:1;}
-.sCard{background:rgba(255,255,255,.03);border:1px solid rgba(241,196,15,.16);border-radius:4px;
-  padding:16px 14px;transition:all .22s;position:relative;overflow:hidden;}
+.sCard{background:rgba(255,255,255,.03);border:1px solid rgba(241,196,15,.16);border-radius:4px;padding:16px 14px;position:relative;}
 .sCard.owned{border-color:rgba(46,204,113,.35);}
 .sCard.equipped{border-color:#2ecc71;box-shadow:0 0 16px rgba(46,204,113,.18);}
 .sName{font-family:'Bebas Neue',sans-serif;font-size:17px;color:#fff;letter-spacing:2px;text-align:center;margin-bottom:3px;}
 .sDmg{font-size:10px;color:rgba(255,255,255,.4);letter-spacing:2px;text-align:center;margin-bottom:10px;}
 .sDmg span{color:#e74c3c;font-weight:700;}
-.sBtn{width:100%;padding:8px 0;background:transparent;border:1.5px solid rgba(241,196,15,.38);
-  color:rgba(241,196,15,.8);font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:3px;cursor:pointer;transition:all .2s;}
+.sBtn{width:100%;padding:8px 0;background:transparent;border:1.5px solid rgba(241,196,15,.38);color:rgba(241,196,15,.8);
+  font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:3px;cursor:pointer;transition:all .2s;}
 .sBtn:hover{background:rgba(241,196,15,.09);}
 .sBtn.ob{border-color:rgba(46,204,113,.5);color:#2ecc71;}
 .sBtn.eb{border-color:#2ecc71;color:#fff;background:rgba(46,204,113,.14);}
@@ -84,10 +78,8 @@ body{background:#0a0a0a;font-family:'Oswald',sans-serif;overflow:hidden;user-sel
 /* BOT SELECT */
 #sBots{background:radial-gradient(ellipse at center,#1c0b00,#080808);}
 .botGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:740px;position:relative;z-index:1;max-height:82vh;overflow-y:auto;}
-.bCard{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.18);border-radius:4px;
-  padding:18px 16px;cursor:pointer;transition:all .22s;position:relative;overflow:hidden;}
-.bCard::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
-  background:linear-gradient(90deg,transparent,rgba(201,168,76,.07),transparent);transition:left .38s;}
+.bCard{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.18);border-radius:4px;padding:18px 16px;cursor:pointer;transition:all .22s;position:relative;overflow:hidden;}
+.bCard::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(201,168,76,.07),transparent);transition:left .38s;}
 .bCard:hover::before{left:100%;}
 .bCard:hover{border-color:#c9a84c;background:rgba(201,168,76,.07);transform:translateY(-2px);box-shadow:0 6px 24px rgba(201,168,76,.16);}
 .bName{font-family:'Bebas Neue',sans-serif;font-size:20px;color:#fff;letter-spacing:2px;margin-bottom:3px;}
@@ -98,22 +90,28 @@ body{background:#0a0a0a;font-family:'Oswald',sans-serif;overflow:hidden;user-sel
 .bBar{height:7px;border-radius:2px;margin-bottom:8px;width:40px;}
 .lockMsg{font-size:9px;color:rgba(255,100,100,.6);letter-spacing:2px;margin-top:6px;}
 .bossRow{grid-column:1/-1;}
+/* boss styles */
 .oreoCard{background:#000!important;border:0!important;padding:0!important;}
 .oreoInner{padding:18px 20px;border-radius:4px;position:relative;}
 .oreoGlow{position:absolute;inset:0;border-radius:4px;pointer-events:none;animation:og 2s ease-in-out infinite;}
 @keyframes og{0%,100%{box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 22px rgba(255,255,255,.1);}50%{box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 40px rgba(255,255,255,.22);}}
 .zamanCard{background:#fff!important;border:0!important;padding:0!important;position:relative;overflow:hidden;}
 .zamanCard::after{content:'ZAMAN';position:absolute;font-family:'Bebas Neue',sans-serif;font-size:80px;color:rgba(200,200,200,.06);letter-spacing:10px;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;}
-.zamanInner{padding:18px 20px;border-radius:4px;position:relative;z-index:1;border:2px solid rgba(255,255,255,.6);animation:zamanPulse 1.5s ease-in-out infinite;}
-@keyframes zamanPulse{0%,100%{border-color:rgba(255,255,255,.6);box-shadow:0 0 20px rgba(255,255,255,.1);}50%{border-color:#fff;box-shadow:0 0 40px rgba(255,255,255,.35);}}
+.zamanInner{padding:18px 20px;border-radius:4px;position:relative;z-index:1;border:2px solid rgba(255,255,255,.6);animation:zamanP 1.5s ease-in-out infinite;}
+@keyframes zamanP{0%,100%{border-color:rgba(255,255,255,.6);box-shadow:0 0 20px rgba(255,255,255,.1);}50%{border-color:#fff;box-shadow:0 0 40px rgba(255,255,255,.35);}}
 .ratioCard{background:linear-gradient(135deg,#001a00,#000d00)!important;border:0!important;padding:0!important;}
-.ratioInner{padding:18px 20px;border-radius:4px;position:relative;border:1px solid rgba(0,255,0,.3);animation:radioGlow 2s ease-in-out infinite;}
-@keyframes radioGlow{0%,100%{box-shadow:0 0 10px rgba(0,255,0,.08);}50%{box-shadow:0 0 30px rgba(0,255,0,.25);}}
+.ratioInner{padding:18px 20px;border-radius:4px;position:relative;border:1px solid rgba(0,255,0,.3);animation:ratioG 2s ease-in-out infinite;}
+@keyframes ratioG{0%,100%{box-shadow:0 0 10px rgba(0,255,0,.08);}50%{box-shadow:0 0 30px rgba(0,255,0,.25);}}
 .maygCard{background:linear-gradient(135deg,#0d0030,#060015)!important;border:0!important;padding:0!important;}
-.maygInner{padding:18px 20px;border-radius:4px;position:relative;border:1px solid rgba(180,0,255,.35);animation:maygGlow 2s ease-in-out infinite;}
-@keyframes maygGlow{0%,100%{box-shadow:0 0 10px rgba(180,0,255,.08);}50%{box-shadow:0 0 28px rgba(180,0,255,.22);}}
-.cookie{width:30px;height:30px;border-radius:50%;background:repeating-conic-gradient(#111 0 30deg,#1e1e1e 30deg 60deg);
-  border:2px solid #222;position:relative;animation:spin 8s linear infinite;flex-shrink:0;}
+.maygInner{padding:18px 20px;border-radius:4px;position:relative;border:1px solid rgba(180,0,255,.35);animation:maygG 2s ease-in-out infinite;}
+@keyframes maygG{0%,100%{box-shadow:0 0 10px rgba(180,0,255,.08);}50%{box-shadow:0 0 28px rgba(180,0,255,.22);}}
+/* RNG Boss */
+.rngCard{background:#0a0a0a!important;border:0!important;padding:0!important;}
+.rngInner{padding:18px 20px;border-radius:4px;position:relative;animation:rngBord .6s linear infinite;}
+@keyframes rngBord{0%{border:1.5px solid #ff4444;box-shadow:0 0 12px rgba(255,68,68,.2);}16%{border:1.5px solid #ff8844;}33%{border:1.5px solid #ffee44;}50%{border:1.5px solid #44ee44;box-shadow:0 0 12px rgba(68,238,68,.2);}66%{border:1.5px solid #4488ff;}83%{border:1.5px solid #aa44ff;}100%{border:1.5px solid #ff4444;}}
+.rngNameAnim{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:4px;animation:rngTxt .6s linear infinite;}
+@keyframes rngTxt{0%{color:#ff4444;}16%{color:#ff8844;}33%{color:#ffee44;}50%{color:#44ee44;}66%{color:#4488ff;}83%{color:#aa44ff;}100%{color:#ff4444;}}
+.cookie{width:30px;height:30px;border-radius:50%;background:repeating-conic-gradient(#111 0 30deg,#1e1e1e 30deg 60deg);border:2px solid #222;position:relative;animation:spin 8s linear infinite;flex-shrink:0;}
 .cookie::after{content:'';position:absolute;inset:5px;border-radius:50%;background:radial-gradient(#e0e0e0,#bbb);animation:spin 8s linear infinite reverse;}
 @keyframes spin{to{transform:rotate(360deg)}}
 .bHead{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
@@ -125,8 +123,7 @@ body{background:#0a0a0a;font-family:'Oswald',sans-serif;overflow:hidden;user-sel
 .bsl{font-size:7px;letter-spacing:2px;margin-top:1px;}
 .bdiv{width:1px;height:22px;background:rgba(255,255,255,.07);}
 .bwarn{margin-left:auto;padding:3px 8px;border:1px solid rgba(255,255,255,.09);font-size:7px;letter-spacing:3px;border-radius:2px;}
-.backBtn{margin-top:12px;padding:9px 24px;background:transparent;border:1px solid rgba(201,168,76,.25);
-  color:rgba(201,168,76,.45);font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:4px;cursor:pointer;transition:all .2s;position:relative;z-index:1;}
+.backBtn{margin-top:12px;padding:9px 24px;background:transparent;border:1px solid rgba(201,168,76,.25);color:rgba(201,168,76,.45);font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:4px;cursor:pointer;transition:all .2s;position:relative;z-index:1;}
 .backBtn:hover{border-color:#c9a84c;color:#c9a84c;}
 
 /* GAME */
@@ -142,47 +139,60 @@ body{background:#0a0a0a;font-family:'Oswald',sans-serif;overflow:hidden;user-sel
 .fir .hpW .hpF{float:right;}
 #ohpW{width:100%;height:13px;background:#050505;border-radius:2px;overflow:hidden;margin-top:3px;border:1px solid #1c1c1c;}
 #ohpF{height:100%;background:linear-gradient(90deg,#fff,#ccc,#999);transition:width .22s;float:right;}
-#ohpF.crit{background:linear-gradient(90deg,#f00,#c00);animation:hpc .35s ease-in-out infinite alternate;}
+#ohpF.crit{background:#f00;animation:hpc .35s ease-in-out infinite alternate;}
 #zhpW{width:100%;height:13px;background:#050505;border-radius:2px;overflow:hidden;margin-top:3px;border:1px solid #ddd;}
-#zhpF{height:100%;background:linear-gradient(90deg,#ccc,#fff,#ccc);transition:width .22s;float:right;animation:zhpS 1.5s ease-in-out infinite;}
-@keyframes zhpS{0%,100%{filter:brightness(1);}50%{filter:brightness(1.4);}}
+#zhpF{height:100%;background:linear-gradient(90deg,#ccc,#fff,#ccc);transition:width .22s;float:right;}
 #zhpF.crit{background:#ff4444;animation:hpc .3s ease-in-out infinite alternate;}
 #hhpW{width:100%;height:13px;background:#000800;border-radius:2px;overflow:hidden;margin-top:3px;border:1px solid rgba(0,255,0,.3);}
 #hhpF{height:100%;background:linear-gradient(90deg,#00ff00,#44ff44);transition:width .22s;float:right;}
-#hhpF.crit{background:linear-gradient(90deg,#ff0,#f80);animation:hpc .3s ease-in-out infinite alternate;}
+#hhpF.crit{background:#ff0;animation:hpc .3s ease-in-out infinite alternate;}
 #mhpW{width:100%;height:13px;background:#0a0015;border-radius:2px;overflow:hidden;margin-top:3px;border:1px solid rgba(180,0,255,.3);}
 #mhpF{height:100%;background:linear-gradient(90deg,#b400ff,#dd44ff);transition:width .22s;float:right;}
 #mhpF.crit{animation:hpc .3s ease-in-out infinite alternate;}
+#rngHpW{width:100%;height:13px;background:#050505;border-radius:2px;overflow:hidden;margin-top:3px;border:1px solid #444;animation:rngBord .6s linear infinite;}
+#rngHpF{height:100%;float:right;transition:width .22s;animation:rngTxt .6s linear infinite;background:#ff4444;}
 @keyframes hpc{from{opacity:1}to{opacity:.4}}
 #ratioBar{display:none;height:5px;width:100%;background:rgba(0,255,0,.08);border-radius:3px;margin-top:2px;overflow:hidden;}
-#ratioFill{height:100%;background:linear-gradient(90deg,#00ff00,#44ff44);transition:width .1s;}
+#ratioFill{height:100%;background:linear-gradient(90deg,#00ff00,#44ff44);}
 #tBox{width:68px;text-align:center;flex-shrink:0;}
 #timer{font-family:'Bebas Neue',sans-serif;font-size:30px;color:#c9a84c;line-height:1;}
 #tlbl{font-size:8px;letter-spacing:3px;color:rgba(201,168,76,.4);}
-#ratioTimerHud{display:none;font-family:'Bebas Neue',sans-serif;font-size:11px;color:#00ff00;letter-spacing:3px;text-align:center;animation:rF 1s ease-in-out infinite;}
-@keyframes rF{0%,100%{color:#00ff00;}50%{color:#88ff88;}}
-.coinEarn{position:absolute;font-family:'Bebas Neue',sans-serif;font-size:20px;color:#f1c40f;
-  letter-spacing:2px;pointer-events:none;z-index:30;animation:floatUp 1.4s forwards;}
+#ratioTH{display:none;font-family:'Bebas Neue',sans-serif;font-size:11px;color:#00ff00;letter-spacing:3px;text-align:center;}
+#rngInfo{display:none;position:absolute;top:70px;left:50%;transform:translateX(-50%);z-index:11;
+  font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:3px;background:rgba(0,0,0,.75);
+  padding:5px 14px;border-radius:3px;white-space:nowrap;animation:rngTxt .6s linear infinite;}
+.coinEarn{position:absolute;font-family:'Bebas Neue',sans-serif;font-size:20px;color:#f1c40f;letter-spacing:2px;pointer-events:none;z-index:30;animation:floatUp 1.4s forwards;}
 @keyframes floatUp{0%{opacity:1;transform:translateY(0);}100%{opacity:0;transform:translateY(-65px);}}
-#dmgFlash{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:5;}
-#overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
-  background:rgba(0,0,0,.72);z-index:20;flex-direction:column;gap:14px;}
-#ovText{font-family:'Bebas Neue',sans-serif;font-size:76px;color:#c9a84c;letter-spacing:10px;
-  text-shadow:0 0 60px rgba(201,168,76,.8);animation:ovIn .4s ease-out;}
+#dmgF{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:5;}
+#overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.72);z-index:20;flex-direction:column;gap:14px;}
+#ovTxt{font-family:'Bebas Neue',sans-serif;font-size:76px;color:#c9a84c;letter-spacing:10px;text-shadow:0 0 60px rgba(201,168,76,.8);animation:ovIn .4s ease-out;}
 @keyframes ovIn{from{transform:scale(1.4);opacity:0}to{transform:scale(1);opacity:1}}
 #ovSub{font-size:12px;color:rgba(255,255,255,.4);letter-spacing:4px;}
-#ovReward{font-family:'Bebas Neue',sans-serif;font-size:24px;color:#f1c40f;letter-spacing:4px;}
-.ovBtn{padding:11px 34px;background:transparent;border:2px solid #c9a84c;color:#c9a84c;
-  font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:4px;cursor:pointer;transition:all .2s;}
+#ovRew{font-family:'Bebas Neue',sans-serif;font-size:24px;color:#f1c40f;letter-spacing:4px;}
+.ovBtn{padding:11px 34px;background:transparent;border:2px solid #c9a84c;color:#c9a84c;font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:4px;cursor:pointer;transition:all .2s;}
 .ovBtn:hover{background:#c9a84c;color:#000;}
-#maygHint{display:none;position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
-  font-family:'Bebas Neue',sans-serif;font-size:13px;color:rgba(180,0,255,.7);letter-spacing:4px;z-index:15;animation:rF 1.2s ease-in-out infinite;}
+#maygHint{display:none;position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-family:'Bebas Neue',sans-serif;font-size:12px;color:rgba(180,0,255,.7);letter-spacing:4px;z-index:15;}
+/* Settings key buttons */
+.setKeyBtn{padding:10px 18px;background:rgba(255,255,255,.04);border:1.5px solid rgba(201,168,76,.28);border-radius:3px;color:#fff;font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:3px;cursor:pointer;text-align:center;width:100%;transition:all .2s;}
+.setKeyBtn:hover{border-color:#c9a84c;background:rgba(201,168,76,.08);}
+.setKeyBtn.listening{border-color:#f1c40f!important;color:#f1c40f;background:rgba(241,196,15,.1);animation:kListen .5s ease-in-out infinite alternate;}
+@keyframes kListen{from{border-color:#f1c40f;}to{border-color:rgba(241,196,15,.25);}}
+/* Mobile responsive */
+@media(max-width:680px){
+  .mTitle{font-size:52px!important;letter-spacing:6px!important;}
+  .mSub{font-size:9px!important;margin-bottom:24px!important;}
+  .mGrid{width:92vw!important;}
+  .charLayout{flex-direction:column;align-items:center;gap:14px;}
+  #charCanvas{width:130px!important;height:220px!important;}
+  .charPanel{width:92vw!important;}
+  .botGrid{width:92vw!important;grid-template-columns:1fr!important;}
+  .shopGrid{grid-template-columns:1fr 1fr!important;width:92vw!important;}
+  #ctrlGrid{grid-template-columns:1fr!important;width:92vw!important;}
+}
 </style>
 </head>
 <body>
-
-<!-- PERSISTENT WATERMARK - everywhere -->
-<div class="watermark">⚔ ARENA — MADE BY İSHAK ⚔</div>
+<div class="wm">⚔ ARENA — MADE BY İSHAK ⚔</div>
 
 <!-- MAIN MENU -->
 <div id="sMain" class="screen active gbg">
@@ -192,70 +202,63 @@ body{background:#0a0a0a;font-family:'Oswald',sans-serif;overflow:hidden;user-sel
   <div class="mGrid">
     <button class="mBtn" onclick="goTo('sChar')"><span>🧍 KARAKTERim</span></button>
     <button class="mBtn" onclick="goTo('sShop')"><span>🥊 DÜKKAN</span></button>
-    <button class="mBtn" onclick="goTo('sBots')" style="grid-column:1/-1;width:100%;"><span>⚔️ DÖVÜŞE BAŞLA</span></button>
+    <button class="mBtn" onclick="goTo('sSettings')"><span>⚙️ AYARLAR</span></button>
+    <button class="mBtn" onclick="goTo('sBots')"><span>⚔️ DÖVÜŞE BAŞLA</span></button>
   </div>
-  <div class="hint"><b>A/D</b> HAREKET &nbsp;|&nbsp; <b>SOL CLICK</b> SALDIRI &nbsp;|&nbsp; <b>SAĞ CLICK</b> ZIPLAMA</div>
+  <div class="hint" id="mainHint"><b>A/D</b> HAREKET &nbsp;|&nbsp; <b>SOL CLICK</b> SALDIRI &nbsp;|&nbsp; <b>SAĞ CLICK</b> ZIPLAMA</div>
   <div class="madeBy">⚔ MADE BY İSHAK ⚔</div>
 </div>
 
-<!-- CHARACTER SCREEN -->
+<!-- CHARACTER -->
 <div id="sChar" class="screen">
   <div class="charLayout">
     <canvas id="charCanvas" width="170" height="300"></canvas>
     <div class="charPanel">
       <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#4fc3f7;letter-spacing:6px;margin-bottom:3px;">KARAKTERim</div>
-      <div style="font-size:9px;color:rgba(255,255,255,.22);letter-spacing:4px;margin-bottom:16px;">KİŞİSELLEŞTİR</div>
-
-      <div class="cSecTitle">👤 CİNSİYET</div>
+      <div style="font-size:9px;color:rgba(255,255,255,.22);letter-spacing:4px;margin-bottom:14px;">KİŞİSELLEŞTİR</div>
+      <div class="cT">👤 CİNSİYET</div>
       <div class="cRow" id="accGender">
-        <button class="cBtn sel" onclick="setAcc('gender','male',this)">👨 Erkek</button>
-        <button class="cBtn" onclick="setAcc('gender','female',this)">👩 Kız</button>
+        <button class="cBtn sel" onclick="sa('gender','male',this)">👨 Erkek</button>
+        <button class="cBtn" onclick="sa('gender','female',this)">👩 Kız</button>
       </div>
-
-      <div class="cSecTitle">🎨 TEN RENGİ</div>
+      <div class="cT">🎨 TEN RENGİ</div>
       <div class="skinRow" id="skinRow"></div>
-
-      <div class="cSecTitle">👕 KIYAFETler</div>
+      <div class="cT">👕 KIYAFETler</div>
       <div class="cRow" id="accOutfit">
-        <button class="cBtn sel" onclick="setAcc('outfit','blue',this)">🔵 Mavi</button>
-        <button class="cBtn" onclick="setAcc('outfit','red',this)">🔴 Kırmızı</button>
-        <button class="cBtn" onclick="setAcc('outfit','black',this)">⚫ Siyah</button>
-        <button class="cBtn" onclick="setAcc('outfit','green',this)">🟢 Yeşil</button>
-        <button class="cBtn" onclick="setAcc('outfit','gold',this)">🟡 Altın</button>
-        <button class="cBtn" onclick="setAcc('outfit','white',this)">⚪ Beyaz</button>
-        <button class="cBtn" onclick="setAcc('outfit','purple',this)">🟣 Mor</button>
-        <button class="cBtn" onclick="setAcc('outfit','orange',this)">🟠 Turuncu</button>
+        <button class="cBtn sel" onclick="sa('outfit','blue',this)">🔵 Mavi</button>
+        <button class="cBtn" onclick="sa('outfit','red',this)">🔴 Kırmızı</button>
+        <button class="cBtn" onclick="sa('outfit','black',this)">⚫ Siyah</button>
+        <button class="cBtn" onclick="sa('outfit','green',this)">🟢 Yeşil</button>
+        <button class="cBtn" onclick="sa('outfit','gold',this)">🟡 Altın</button>
+        <button class="cBtn" onclick="sa('outfit','white',this)">⚪ Beyaz</button>
+        <button class="cBtn" onclick="sa('outfit','purple',this)">🟣 Mor</button>
+        <button class="cBtn" onclick="sa('outfit','orange',this)">🟠 Turuncu</button>
       </div>
-
-      <div class="cSecTitle">🎩 BAŞLIK</div>
+      <div class="cT">🎩 BAŞLIK</div>
       <div class="cRow" id="accHat">
-        <button class="cBtn none sel" onclick="setAcc('hat','none',this)">YOK</button>
-        <button class="cBtn" onclick="setAcc('hat','headband',this)">🩺 Kırmızı Kafa Bandı</button>
-        <button class="cBtn" onclick="setAcc('hat','tophat',this)">🎩 Silindir Şapka</button>
-        <button class="cBtn" onclick="setAcc('hat','crown',this)">👑 Taç</button>
-        <button class="cBtn" onclick="setAcc('hat','helmet',this)">⛑️ Kask</button>
-        <button class="cBtn" onclick="setAcc('hat','mohawk',this)">⚡ Mohawk</button>
-        <button class="cBtn" onclick="setAcc('hat','beanie',this)">🧢 Bere</button>
+        <button class="cBtn none sel" onclick="sa('hat','none',this)">YOK</button>
+        <button class="cBtn" onclick="sa('hat','tophat',this)">🎩 Silindir</button>
+        <button class="cBtn" onclick="sa('hat','crown',this)">👑 Taç</button>
+        <button class="cBtn" onclick="sa('hat','helmet',this)">⛑️ Kask</button>
+        <button class="cBtn" onclick="sa('hat','mohawk',this)">⚡ Mohawk</button>
+        <button class="cBtn" onclick="sa('hat','beanie',this)">🧢 Bere</button>
       </div>
-
-      <div class="cSecTitle">😎 YÜZ</div>
+      <div class="cT">😎 YÜZ</div>
       <div class="cRow" id="accFace">
-        <button class="cBtn none sel" onclick="setAcc('face','none',this)">YOK</button>
-        <button class="cBtn" onclick="setAcc('face','sunglasses',this)">🕶️ Güneş Gözlüğü</button>
-        <button class="cBtn" onclick="setAcc('face','glasses',this)">👓 Gözlük</button>
-        <button class="cBtn" onclick="setAcc('face','mask',this)">🥷 Ninja Maskesi</button>
-        <button class="cBtn" onclick="setAcc('face','eyepatch',this)">🏴‍☠️ Göz Bandı</button>
-        <button class="cBtn" onclick="setAcc('face','beard',this)">🧔 Sakal (Erkek)</button>
-        <button class="cBtn" onclick="setAcc('face','scar',this)">⚔️ Yara İzi</button>
+        <button class="cBtn none sel" onclick="sa('face','none',this)">YOK</button>
+        <button class="cBtn" onclick="sa('face','sunglass',this)">🕶️ Güneş Gözlüğü</button>
+        <button class="cBtn" onclick="sa('face','glasses',this)">👓 Gözlük</button>
+        <button class="cBtn" onclick="sa('face','ninja',this)">🥷 Ninja Maskesi</button>
+        <button class="cBtn" onclick="sa('face','patch',this)">🏴‍☠️ Göz Bandı</button>
+        <button class="cBtn" onclick="sa('face','scar',this)">⚔️ Yara İzi</button>
+        <button class="cBtn" onclick="sa('face','tattoo',this)">🖤 Yüz Dövmesi</button>
       </div>
-
-      <div class="cSecTitle">💪 ARKA AKSESUAR</div>
+      <div class="cT">🦺 ARKA</div>
       <div class="cRow" id="accBack">
-        <button class="cBtn none sel" onclick="setAcc('back','none',this)">YOK</button>
-        <button class="cBtn" onclick="setAcc('back','cape',this)">🦸 Pelerin</button>
-        <button class="cBtn" onclick="setAcc('back','wings',this)">🦅 Kanatlar</button>
+        <button class="cBtn none sel" onclick="sa('back','none',this)">YOK</button>
+        <button class="cBtn" onclick="sa('back','cape',this)">🦸 Pelerin</button>
+        <button class="cBtn" onclick="sa('back','wings',this)">🦅 Kanatlar</button>
       </div>
-
       <div class="charNav">
         <button class="cNav" onclick="goTo('sMain')">← GERİ</button>
         <button class="cNav p" onclick="goTo('sBots')">DÖVÜŞE GİT →</button>
@@ -281,12 +284,46 @@ body{background:#0a0a0a;font-family:'Oswald',sans-serif;overflow:hidden;user-sel
     <div class="bCard" onclick="tryStart(1)"><div class="bBar" style="background:#e67e22;"></div><div class="bName">Kemal</div><div class="bBelt" style="color:#e67e22;">Turuncu Kuşak</div><div class="bStats"><div class="bSt">Zorluk <span>★★☆☆☆</span></div><div class="bSt">Ödül <span>30💰</span></div></div></div>
     <div class="bCard" onclick="tryStart(2)"><div class="bBar" style="background:#999;"></div><div class="bName">Murat</div><div class="bBelt" style="color:#bbb;">Siyah Kuşak</div><div class="bStats"><div class="bSt">Zorluk <span>★★★☆☆</span></div><div class="bSt">Ödül <span>60💰</span></div></div></div>
     <div class="bCard" onclick="tryStart(3)"><div class="bBar" style="background:linear-gradient(90deg,#fff,#c9a84c);"></div><div class="bName">Şampiyon</div><div class="bBelt" style="color:#c9a84c;">Beyaz Kuşak</div><div class="bStats"><div class="bSt">Zorluk <span>★★★★☆</span></div><div class="bSt">Ödül <span>100💰</span></div></div></div>
-    <div class="bossRow"><div class="bCard maygCard" onclick="tryStart(5)"><div class="maygInner"><div class="bHead"><div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#b400ff,#6600cc);border:2px solid rgba(180,0,255,.5);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">🔮</div><div><div class="bossName" style="color:#dd44ff;">MAYG</div><div class="bossTag" style="color:#884499;">KONTROL BOZUCU BOSS</div></div></div><div class="bossStats"><div class="bsi"><div class="bsv" style="color:#dd44ff;">★★★☆☆</div><div class="bsl" style="color:#664477;">ZORLUK</div></div><div class="bdiv"></div><div class="bsi"><div class="bsv">130</div><div class="bsl" style="color:#664477;">CAN</div></div><div class="bdiv"></div><div class="bsi"><div class="bsv" style="color:#dd44ff;">⇄</div><div class="bsl" style="color:#664477;">KONTROL</div></div><div class="bdiv"></div><div class="bsi"><div class="bsv">200💰</div><div class="bsl" style="color:#664477;">ÖDÜL</div></div><div class="bwarn" style="color:#884499;background:rgba(180,0,255,.05);">🔮 TERS KONTROL</div></div><div class="lockMsg" id="maygLock" style="display:none;">🔒 Önce 4 normal botu yen!</div></div></div></div>
-    <div class="bossRow"><div class="bCard ratioCard" onclick="tryStart(6)"><div class="ratioInner"><div class="bHead"><div style="width:30px;height:30px;border-radius:50%;background:radial-gradient(#00ff00,#004400);border:2px solid rgba(0,255,0,.5);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">☢️</div><div><div class="bossName" style="color:#00ff00;">RATIO</div><div class="bossTag" style="color:#005500;">RADYOAKTİF BOSS — ZAMAN BASKISI</div></div></div><div class="bossStats"><div class="bsi"><div class="bsv" style="color:#00ff00;">★★★★☆</div><div class="bsl" style="color:#004400;">ZORLUK</div></div><div class="bdiv"></div><div class="bsi"><div class="bsv" style="color:#44ff44;">150</div><div class="bsl" style="color:#004400;">CAN</div></div><div class="bdiv"></div><div class="bsi"><div class="bsv" style="color:#00ff00;">30s</div><div class="bsl" style="color:#004400;">SÜRE</div></div><div class="bdiv"></div><div class="bsi"><div class="bsv">300💰</div><div class="bsl" style="color:#004400;">ÖDÜL</div></div><div class="bwarn" style="color:#007700;background:rgba(0,255,0,.04);">⚠️ CAN AZALIR</div></div><div class="lockMsg" id="ratioLock" style="display:none;">🔒 Önce MAYG'ı yen!</div></div></div></div>
-    <div class="bossRow"><div class="bCard oreoCard" onclick="tryStart(4)"><div class="oreoInner"><div class="oreoGlow"></div><div class="bHead"><div class="cookie"></div><div><div class="bossName" style="color:#fff;">OREO</div><div class="bossTag" style="color:#555;">SON PATRON — 1999'DAN BERİ YENİLMEDİ</div></div></div><div class="bossStats"><div class="bsi"><div class="bsv" style="color:#999;">★★★★★</div><div class="bsl" style="color:#444;">ZORLUK</div></div><div class="bdiv"></div><div class="bsi"><div class="bsv">240</div><div class="bsl" style="color:#444;">CAN</div></div><div class="bdiv"></div><div class="bsi"><div class="bsv">2×</div><div class="bsl" style="color:#444;">BOYUT</div></div><div class="bdiv"></div><div class="bsi"><div class="bsv">400💰</div><div class="bsl" style="color:#444;">ÖDÜL</div></div><div class="bwarn" style="color:#555;">⚠️ ÇOK ZOR</div></div><div class="lockMsg" id="oreoLock" style="display:none;">🔒 Önce RATIO'yu yen!</div></div></div></div>
-    <div class="bossRow"><div class="bCard zamanCard" onclick="tryStart(7)"><div class="zamanInner"><div class="bHead"><div style="width:30px;height:30px;border-radius:50%;background:radial-gradient(#fff,#ccc);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">⬜</div><div><div class="bossName" style="color:#000;">ZAMAN</div><div class="bossTag" style="color:#555;">ULTRA PATRON — TÜM BOSSLARI YEN</div></div></div><div class="bossStats"><div class="bsi"><div class="bsv" style="color:#000;">★★★★★</div><div class="bsl" style="color:#555;">ZORLUK</div></div><div class="bdiv" style="background:rgba(0,0,0,.15);"></div><div class="bsi"><div class="bsv" style="color:#000;">400</div><div class="bsl" style="color:#555;">CAN</div></div><div class="bdiv" style="background:rgba(0,0,0,.15);"></div><div class="bsi"><div class="bsv" style="color:#000;">1-HIT</div><div class="bsl" style="color:#555;">KILL</div></div><div class="bdiv" style="background:rgba(0,0,0,.15);"></div><div class="bsi"><div class="bsv" style="color:#000;">1000💰</div><div class="bsl" style="color:#555;">ÖDÜL</div></div><div class="bwarn" style="color:#000;background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.15);">☠️ ULTRA ZOR</div></div><div class="lockMsg" id="zamanLock" style="display:none;color:#444;">🔒 Tüm bossları yen!</div></div></div></div>
+    <!-- MAYG -->
+    <div class="bossRow"><div class="bCard maygCard" onclick="tryStart(5)"><div class="maygInner"><div class="bHead"><div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#b400ff,#6600cc);border:2px solid rgba(180,0,255,.5);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">🔮</div><div><div class="bossName" style="color:#dd44ff;">MAYG</div><div class="bossTag" style="color:#884499;">KONTROL BOZUCU BOSS</div></div></div><div class="bossStats"><div class="bsi"><div class="bsv" style="color:#dd44ff;">★★★☆☆</div><div class="bsl" style="color:#664477;">ZOR</div></div><div class="bdiv"></div><div class="bsi"><div class="bsv">130</div><div class="bsl" style="color:#664477;">CAN</div></div><div class="bdiv"></div><div class="bsi"><div class="bsv" style="color:#dd44ff;">⇄</div><div class="bsl" style="color:#664477;">KONTROL</div></div><div class="bdiv"></div><div class="bsi"><div class="bsv">200💰</div><div class="bsl" style="color:#664477;">ÖDÜL</div></div><div class="bwarn" style="color:#884499;">🔮 TERS</div></div><div class="lockMsg" id="maygLock" style="display:none;">🔒 Önce 4 normal botu yen!</div></div></div></div>
+    <!-- RATIO -->
+    <div class="bossRow"><div class="bCard ratioCard" onclick="tryStart(6)"><div class="ratioInner"><div class="bHead"><div style="width:30px;height:30px;border-radius:50%;background:radial-gradient(#00ff00,#004400);border:2px solid rgba(0,255,0,.5);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">☢️</div><div><div class="bossName" style="color:#00ff00;">RATIO</div><div class="bossTag" style="color:#005500;">RADYOAKTİF — ZAMAN BASKISI</div></div></div><div class="bossStats"><div class="bsi"><div class="bsv" style="color:#00ff00;">★★★★☆</div><div class="bsl" style="color:#004400;">ZOR</div></div><div class="bdiv"></div><div class="bsi"><div class="bsv" style="color:#44ff44;">150</div><div class="bsl" style="color:#004400;">CAN</div></div><div class="bdiv"></div><div class="bsi"><div class="bsv" style="color:#00ff00;">30s</div><div class="bsl" style="color:#004400;">SÜRE</div></div><div class="bdiv"></div><div class="bsi"><div class="bsv">300💰</div><div class="bsl" style="color:#004400;">ÖDÜL</div></div><div class="bwarn" style="color:#007700;">⚠️ CAN</div></div><div class="lockMsg" id="ratioLock" style="display:none;">🔒 MAYG'ı yen!</div></div></div></div>
+    <!-- OREO -->
+    <div class="bossRow"><div class="bCard oreoCard" onclick="tryStart(4)"><div class="oreoInner"><div class="oreoGlow"></div><div class="bHead"><div class="cookie"></div><div><div class="bossName" style="color:#fff;">OREO</div><div class="bossTag" style="color:#555;">SON PATRON — 1999'DAN BERİ YENİLMEDİ</div></div></div><div class="bossStats"><div class="bsi"><div class="bsv" style="color:#999;">★★★★★</div><div class="bsl" style="color:#444;">ZOR</div></div><div class="bdiv"></div><div class="bsi"><div class="bsv">240</div><div class="bsl" style="color:#444;">CAN</div></div><div class="bdiv"></div><div class="bsi"><div class="bsv">2×</div><div class="bsl" style="color:#444;">BOYUT</div></div><div class="bdiv"></div><div class="bsi"><div class="bsv">400💰</div><div class="bsl" style="color:#444;">ÖDÜL</div></div><div class="bwarn" style="color:#555;">⚠️ ZOR</div></div><div class="lockMsg" id="oreoLock" style="display:none;">🔒 RATIO'yu yen!</div></div></div></div>
+    <!-- RNG -->
+    <div class="bossRow"><div class="bCard rngCard" onclick="tryStart(8)"><div class="rngInner"><div class="bHead"><div style="width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🎲</div><div><div class="rngNameAnim">RNG</div><div class="bossTag" style="color:#888;">TAMAMEN ŞANSA BAĞLI BOSS</div></div></div><div class="bossStats"><div class="bsi"><div class="bsv" style="animation:rngTxt .6s linear infinite;">???</div><div class="bsl" style="color:#666;">ZOR</div></div><div class="bdiv" style="background:rgba(255,255,255,.05);"></div><div class="bsi"><div class="bsv" style="animation:rngTxt .6s linear infinite;">???</div><div class="bsl" style="color:#666;">CAN</div></div><div class="bdiv" style="background:rgba(255,255,255,.05);"></div><div class="bsi"><div class="bsv" style="animation:rngTxt .6s linear infinite;">???</div><div class="bsl" style="color:#666;">HASAR</div></div><div class="bdiv" style="background:rgba(255,255,255,.05);"></div><div class="bsi"><div class="bsv">250💰</div><div class="bsl" style="color:#666;">ÖDÜL</div></div><div class="bwarn" style="color:#888;animation:rngBord .6s linear infinite;">🎲 RNG</div></div><div class="lockMsg" id="rngLock" style="display:none;">🔒 OREO'yu yen!</div></div></div></div>
+    <!-- ZAMAN -->
+    <div class="bossRow"><div class="bCard zamanCard" onclick="tryStart(7)"><div class="zamanInner"><div class="bHead"><div style="width:30px;height:30px;border-radius:50%;background:radial-gradient(#fff,#ccc);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">⬜</div><div><div class="bossName" style="color:#000;">ZAMAN</div><div class="bossTag" style="color:#555;">ULTRA PATRON — TÜM BOSSLARI YEN</div></div></div><div class="bossStats"><div class="bsi"><div class="bsv" style="color:#000;">★★★★★</div><div class="bsl" style="color:#555;">ZOR</div></div><div class="bdiv" style="background:rgba(0,0,0,.15);"></div><div class="bsi"><div class="bsv" style="color:#000;">400</div><div class="bsl" style="color:#555;">CAN</div></div><div class="bdiv" style="background:rgba(0,0,0,.15);"></div><div class="bsi"><div class="bsv" style="color:#000;">1-HIT</div><div class="bsl" style="color:#555;">KILL</div></div><div class="bdiv" style="background:rgba(0,0,0,.15);"></div><div class="bsi"><div class="bsv" style="color:#000;">1000💰</div><div class="bsl" style="color:#555;">ÖDÜL</div></div><div class="bwarn" style="color:#000;background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.15);">☠️ ULTRA</div></div><div class="lockMsg" id="zamanLock" style="display:none;color:#444;">🔒 Tüm bossları yen!</div></div></div></div>
   </div>
   <button class="backBtn" onclick="goTo('sMain')">← ANA MENÜ</button>
+</div>
+
+<!-- SETTINGS -->
+<div id="sSettings" class="screen gbg">
+  <div style="font-family:'Bebas Neue',sans-serif;font-size:44px;color:#c9a84c;letter-spacing:8px;position:relative;z-index:1;margin-bottom:6px;">⚙️ AYARLAR</div>
+  <div style="font-size:10px;color:rgba(201,168,76,.35);letter-spacing:5px;margin-bottom:28px;position:relative;z-index:1;">KONTROLLERİ DEĞİŞTİR</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;width:540px;position:relative;z-index:1;" id="ctrlGrid">
+    <div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:12px;color:rgba(201,168,76,.55);letter-spacing:4px;margin-bottom:7px;">◀ SOLA GİT</div>
+      <button class="setKeyBtn" id="kb-left" onclick="startBind('left')"></button>
+    </div>
+    <div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:12px;color:rgba(201,168,76,.55);letter-spacing:4px;margin-bottom:7px;">▶ SAĞA GİT</div>
+      <button class="setKeyBtn" id="kb-right" onclick="startBind('right')"></button>
+    </div>
+    <div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:12px;color:rgba(201,168,76,.55);letter-spacing:4px;margin-bottom:7px;">👊 SALDIRI</div>
+      <button class="setKeyBtn" id="kb-attack" onclick="startBind('attack')"></button>
+    </div>
+    <div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:12px;color:rgba(201,168,76,.55);letter-spacing:4px;margin-bottom:7px;">🦘 ZIPLAMA / DODGE</div>
+      <button class="setKeyBtn" id="kb-jump" onclick="startBind('jump')"></button>
+    </div>
+  </div>
+  <div style="display:flex;gap:14px;margin-top:24px;position:relative;z-index:1;">
+    <button class="backBtn" style="margin-top:0;" onclick="resetCtrl()">🔄 SIFIRLA</button>
+    <button class="backBtn" style="margin-top:0;border-color:rgba(46,204,113,.4);color:rgba(46,204,113,.6);" onclick="goTo('sMain')">✓ KAYDET & GERİ</button>
+  </div>
 </div>
 
 <!-- GAME -->
@@ -294,51 +331,111 @@ body{background:#0a0a0a;font-family:'Oswald',sans-serif;overflow:hidden;user-sel
   <canvas id="gc"></canvas>
   <div id="hud">
     <div class="fi"><div class="fiN">SEN</div><div class="hpW"><div class="hpF" id="php"></div></div></div>
-    <div id="tBox"><div id="timer">60</div><div id="tlbl">ROUND</div><div id="ratioTimerHud"></div></div>
+    <div id="tBox"><div id="timer">60</div><div id="tlbl">ROUND</div><div id="ratioTH"></div></div>
     <div class="fir">
       <div class="fiN" id="bNameHud">BOT</div>
-      <div class="hpW" id="normHpW"><div class="hpF" id="bhp" style="float:right;"></div></div>
+      <div class="hpW" id="normHpW" style="display:none;"><div class="hpF" id="bhp" style="float:right;"></div></div>
       <div id="ohpW" style="display:none;"><div id="ohpF"></div></div>
       <div id="zhpW" style="display:none;"><div id="zhpF"></div></div>
       <div id="hhpW" style="display:none;"><div id="hhpF"></div></div>
       <div id="mhpW" style="display:none;"><div id="mhpF"></div></div>
+      <div id="rngHpW" style="display:none;"><div id="rngHpF"></div></div>
       <div id="ratioBar"><div id="ratioFill"></div></div>
     </div>
   </div>
-  <div id="dmgFlash"></div>
-  <div id="maygHint">⇄ TERS KONTROL: SAĞ CLICK=SALDIRI | SOL CLICK=ZIPLAMA</div>
+  <div id="rngInfo"></div>
+  <div id="dmgF"></div>
+  <div id="maygHint">⇄ TERS: SAĞ CLICK=SALDIRI | SOL CLICK=ZIPLAMA</div>
+  <!-- EXIT FIGHT BUTTON -->
+  <button id="exitFightBtn" onclick="exitFight()" style="position:absolute;top:76px;right:16px;z-index:15;padding:6px 14px;background:rgba(150,30,30,.8);border:1px solid rgba(255,80,80,.4);color:rgba(255,200,200,.9);font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:3px;cursor:pointer;border-radius:3px;">✕ ÇIKIŞ</button>
   <div id="overlay">
-    <div id="ovText">DÖVÜŞ!</div>
+    <div id="ovTxt">DÖVÜŞ!</div>
     <div id="ovSub"></div>
-    <div id="ovReward" style="display:none;"></div>
+    <div id="ovRew" style="display:none;"></div>
     <button class="ovBtn" id="ovBtn" onclick="goMenu()" style="display:none;">MENÜYE DÖN</button>
   </div>
 </div>
 
+<!-- MOBILE CONTROLS (only shown on touch devices) -->
+<div id="mobileCtrl" style="display:none;position:fixed;bottom:0;left:0;right:0;height:140px;z-index:50;pointer-events:none;">
+  <div style="position:absolute;left:14px;bottom:14px;display:flex;gap:12px;pointer-events:all;">
+    <div id="mb-left"  ontouchstart="mbKey('left',true);event.preventDefault()"  ontouchend="mbKey('left',false)"  onmousedown="mbKey('left',true)"  onmouseup="mbKey('left',false)"
+      style="width:68px;height:68px;border-radius:50%;background:rgba(30,100,200,.55);border:2px solid rgba(100,160,255,.5);display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;">◀</div>
+    <div id="mb-right" ontouchstart="mbKey('right',true);event.preventDefault()" ontouchend="mbKey('right',false)" onmousedown="mbKey('right',true)" onmouseup="mbKey('right',false)"
+      style="width:68px;height:68px;border-radius:50%;background:rgba(30,100,200,.55);border:2px solid rgba(100,160,255,.5);display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;">▶</div>
+  </div>
+  <div style="position:absolute;right:14px;bottom:14px;display:flex;gap:12px;pointer-events:all;">
+    <div ontouchstart="mbAction('jump');event.preventDefault()"  onmousedown="mbAction('jump')"
+      style="width:68px;height:68px;border-radius:50%;background:rgba(40,160,40,.55);border:2px solid rgba(100,255,100,.5);display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;">🦘</div>
+    <div ontouchstart="mbAction('attack');event.preventDefault()" onmousedown="mbAction('attack')"
+      style="width:78px;height:78px;border-radius:50%;background:rgba(200,40,40,.6);border:2px solid rgba(255,100,100,.5);display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;">👊</div>
+  </div>
+</div>
+
 <script>
+// ── roundRect polyfill (Safari <16, older browsers) ──────────
+if(!CanvasRenderingContext2D.prototype.roundRect){
+  CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){
+    if(typeof r==='number')r=[r,r,r,r];
+    else if(Array.isArray(r)){if(r.length===1)r=[r[0],r[0],r[0],r[0]];else if(r.length===2)r=[r[0],r[1],r[0],r[1]];else if(r.length===3)r=[r[0],r[1],r[2],r[1]];}
+    r=r.map(v=>Math.min(v,w/2,h/2));
+    this.moveTo(x+r[0],y);
+    this.lineTo(x+w-r[1],y);this.arcTo(x+w,y,x+w,y+r[1],r[1]);
+    this.lineTo(x+w,y+h-r[2]);this.arcTo(x+w,y+h,x+w-r[2],y+h,r[2]);
+    this.lineTo(x+r[3],y+h);this.arcTo(x,y+h,x,y+h-r[3],r[3]);
+    this.lineTo(x,y+r[0]);this.arcTo(x,y,x+r[0],y,r[0]);
+    this.closePath();return this;
+  };
+}
+// ─────────────────────────────────────────────────────────────
+
 // ============================================================
-// DATA
+// SAVE SYSTEM (localStorage — works on GitHub Pages & itch.io)
+// ============================================================
+const SK='arena_ishak_save_v2';
+function saveGame(){
+  try{
+    localStorage.setItem(SK,JSON.stringify({
+      money,beaten,ACC,
+      gloves:GLOVES.map(g=>({id:g.id,owned:g.owned,equipped:g.equipped}))
+    }));
+  }catch(e){}
+}
+function loadGame(){
+  try{
+    const raw=localStorage.getItem(SK);
+    if(!raw)return;
+    const d=JSON.parse(raw);
+    if(typeof d.money==='number')money=d.money;
+    if(d.beaten)Object.keys(d.beaten).forEach(k=>{beaten[k]=d.beaten[k];});
+    if(d.ACC)Object.keys(d.ACC).forEach(k=>{ACC[k]=d.ACC[k];});
+    if(d.gloves)d.gloves.forEach(sg=>{
+      const g=GLOVES.find(x=>x.id===sg.id);
+      if(g){g.owned=sg.owned;g.equipped=sg.equipped;}
+    });
+  }catch(e){}
+}
+
+// ============================================================
+// CONSTANTS
 // ============================================================
 const SKINS=[
-  {skin:'#f5d5a8',shadow:'#d4a97a'},
-  {skin:'#d4a97a',shadow:'#a07050'},
-  {skin:'#c49060',shadow:'#8a6040'},
-  {skin:'#9a6840',shadow:'#6a4428'},
-  {skin:'#6e4830',shadow:'#4a2e18'},
-  {skin:'#4a3020',shadow:'#2e1c0e'},
-  {skin:'#f0c0c0',shadow:'#d09090'},
-  {skin:'#f5e08a',shadow:'#d4b850'},
+  {skin:'#f5d5a8',shd:'#c8a472'},{skin:'#d4a97a',shd:'#a07050'},
+  {skin:'#c49060',shd:'#8a6040'},{skin:'#9a6840',shd:'#6a4428'},
+  {skin:'#6e4830',shd:'#4a2e18'},{skin:'#4a3020',shd:'#2e1c0e'},
+  {skin:'#f0c0c0',shd:'#d09090'},{skin:'#f5e08a',shd:'#d4b850'},
 ];
 const SKIN_HEX=['#f5d5a8','#d4a97a','#c49060','#9a6840','#6e4830','#4a3020','#f0c0c0','#f5e08a'];
+// Outfit: t=top color, b=bottom color — made wider/bigger to fit body
 const OUTFITS={
-  blue:{t:'#1a3a6e',b:'#0d2040'},red:{t:'#6e1a1a',b:'#401010'},
-  black:{t:'#1a1a1a',b:'#0d0d0d'},green:{t:'#1a5e1a',b:'#0d3d0d'},
-  gold:{t:'#6e5a1a',b:'#40360d'},white:{t:'#cccccc',b:'#aaaaaa'},
-  purple:{t:'#3a1a6e',b:'#20104a'},orange:{t:'#7a3a00',b:'#4a2000'},
+  blue:  {t:'#1e4a88',b:'#0d2a50'},red:   {t:'#882020',b:'#501010'},
+  black: {t:'#282828',b:'#141414'},green: {t:'#1e6e1e',b:'#0d400d'},
+  gold:  {t:'#7a6a20',b:'#483e10'},white: {t:'#d0d0d0',b:'#a0a0a0'},
+  purple:{t:'#4a1e88',b:'#2a1050'},orange:{t:'#884a10',b:'#502808'},
 };
 
 let money=0;
-const beaten={0:false,1:false,2:false,3:false,4:false,5:false,6:false};
+const beaten={0:false,1:false,2:false,3:false,4:false,5:false,6:false,7:false,8:false};
 const ACC={gender:'male',skin:0,outfit:'blue',hat:'none',face:'none',back:'none'};
 
 const GLOVES=[
@@ -347,10 +444,10 @@ const GLOVES=[
   {id:'blue',  name:'Mavi',   price:120,  dmg:20,c:'#2980b9',s:'#3498db',owned:false,equipped:false},
   {id:'gold',  name:'Altın',  price:280,  dmg:26,c:'#c9a84c',s:'#f1c40f',owned:false,equipped:false},
   {id:'black', name:'Siyah',  price:500,  dmg:34,c:'#222',   s:'#555',   owned:false,equipped:false},
-  {id:'dragon',name:'Ejderha',price:900,  dmg:44,c:'#8e1010',s:'#e55',   owned:false,equipped:false},
+  {id:'dragon',name:'Ejderha',price:900,  dmg:44,c:'#8e1010',s:'#ff5555',owned:false,equipped:false},
 ];
-const eqGlove=()=>GLOVES.find(g=>g.equipped);
-const pDmg=()=>eqGlove()?.dmg||12;
+const eqG=()=>GLOVES.find(g=>g.equipped)||GLOVES[0];
+const pDmg=()=>{if(gs.cfg&&gs.cfg.isRNG)return gs.rng.pDmg;return eqG().dmg;};
 
 const BOTS=[
   {id:0,name:'Ahmet',   belt:'#27ae60',atk:.004,dge:.003,dmg:6, spd:1.2,hp:100,sc:1.0,reward:15},
@@ -361,6 +458,7 @@ const BOTS=[
   {id:5,name:'MAYG',    belt:'#b400ff',atk:.022,dge:.018,dmg:16,spd:2.2,hp:130,sc:1.0,reward:200,isMayg:true},
   {id:6,name:'RATIO',   belt:'#00ff00',atk:.035,dge:.030,dmg:18,spd:2.8,hp:150,sc:1.0,reward:300,isRatio:true},
   {id:7,name:'ZAMAN',   belt:'#fff',   atk:.055,dge:.055,dmg:100,spd:3.4,hp:400,sc:1.0,reward:1000,isZaman:true},
+  {id:8,name:'RNG',     belt:'#ff4444',atk:0,   dge:0,   dmg:0, spd:0,  hp:0,  sc:1.0,reward:250,isRNG:true},
 ];
 
 function unlocked(bi){
@@ -368,12 +466,13 @@ function unlocked(bi){
   if(bi===5)return beaten[0]&&beaten[1]&&beaten[2]&&beaten[3];
   if(bi===6)return beaten[5];
   if(bi===4)return beaten[6];
-  if(bi===7)return beaten[4]&&beaten[5]&&beaten[6];
+  if(bi===8)return beaten[4]; // need OREO
+  if(bi===7)return beaten[4]&&beaten[5]&&beaten[6]&&beaten[8];
   return false;
 }
 
 // ============================================================
-// NAV
+// NAVIGATION
 // ============================================================
 function goTo(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
@@ -381,34 +480,38 @@ function goTo(id){
   if(id==='sChar')renderPrev();
   if(id==='sShop')renderShop();
   if(id==='sBots')renderBots();
-  if(id==='sMain')updMoney();
+  if(id==='sSettings')refreshCtrlUI();
+  if(id==='sMain'){updMoney();saveGame();}
 }
-function setAcc(cat,val,el){
+function sa(cat,val,el){
   ACC[cat]=val;
   const row=document.getElementById('acc'+cat.charAt(0).toUpperCase()+cat.slice(1));
   if(row)row.querySelectorAll('.cBtn').forEach(b=>b.classList.remove('sel'));
   el.classList.add('sel');
   renderPrev();
+  saveGame();
 }
 function updMoney(){
   document.getElementById('moneyVal').textContent=money;
   const sm=document.getElementById('shopMoney');if(sm)sm.textContent=money;
 }
-
-// skin dots
+// Build skin dots
 (function(){
   const row=document.getElementById('skinRow');
   SKIN_HEX.forEach((col,i)=>{
     const d=document.createElement('div');
     d.className='skinDot'+(i===0?' sel':'');
     d.style.background=col;
-    d.onclick=()=>{document.querySelectorAll('.skinDot').forEach(x=>x.classList.remove('sel'));d.classList.add('sel');ACC.skin=i;renderPrev();};
+    d.onclick=()=>{
+      document.querySelectorAll('.skinDot').forEach(x=>x.classList.remove('sel'));
+      d.classList.add('sel');ACC.skin=i;renderPrev();saveGame();
+    };
     row.appendChild(d);
   });
 })();
 
 function renderBots(){
-  [{id:'maygLock',bi:5},{id:'ratioLock',bi:6},{id:'oreoLock',bi:4},{id:'zamanLock',bi:7}].forEach(({id,bi})=>{
+  [{id:'maygLock',bi:5},{id:'ratioLock',bi:6},{id:'oreoLock',bi:4},{id:'rngLock',bi:8},{id:'zamanLock',bi:7}].forEach(({id,bi})=>{
     const el=document.getElementById(id);if(el)el.style.display=unlocked(bi)?'none':'block';
   });
 }
@@ -421,13 +524,13 @@ function renderShop(){
   updMoney();
   const g=document.getElementById('shopGrid');g.innerHTML='';
   GLOVES.forEach(gl=>{
-    const c=document.createElement('div');
-    c.className='sCard'+(gl.owned?' owned':'')+(gl.equipped?' equipped':'');
-    c.innerHTML=`<div style="text-align:center;margin-bottom:8px;">${gloveSVG(gl)}</div>
+    const card=document.createElement('div');
+    card.className='sCard'+(gl.owned?' owned':'')+(gl.equipped?' equipped':'');
+    card.innerHTML=`<div style="text-align:center;margin-bottom:8px;">${gloveSVG(gl)}</div>
       <div class="sName">${gl.name}</div><div class="sDmg">Hasar: <span>+${gl.dmg}</span></div>
-      ${gl.owned?`<button class="sBtn ${gl.equipped?'eb':'ob'}" onclick="equipG('${gl.id}')">${gl.equipped?'✓ TAKILI':'TAKU'}</button>`
+      ${gl.owned?`<button class="sBtn ${gl.equipped?'eb':'ob'}" onclick="equipG('${gl.id}')">${gl.equipped?'✓ TAKILI':'TAK'}</button>`
       :`<button class="sBtn" onclick="buyG('${gl.id}')" ${money<gl.price?'disabled':''}>${gl.price}💰 AL</button>`}`;
-    g.appendChild(c);
+    g.appendChild(card);
   });
 }
 function gloveSVG(g){
@@ -441,45 +544,122 @@ function gloveSVG(g){
     ${g.equipped?'<circle cx="40" cy="8" r="6" fill="#2ecc71"/><text x="40" y="12" text-anchor="middle" font-size="8" fill="#fff">✓</text>':''}
   </svg>`;
 }
-function buyG(id){const g=GLOVES.find(x=>x.id===id);if(!g||g.owned||money<g.price)return;money-=g.price;g.owned=true;equipG(id);}
-function equipG(id){GLOVES.forEach(g=>g.equipped=false);GLOVES.find(g=>g.id===id).equipped=true;renderShop();}
+function buyG(id){
+  const g=GLOVES.find(x=>x.id===id);if(!g||g.owned||money<g.price)return;
+  money-=g.price;g.owned=true;equipG(id);
+}
+function equipG(id){
+  GLOVES.forEach(g=>g.equipped=false);
+  GLOVES.find(g=>g.id===id).equipped=true;
+  renderShop();saveGame();
+}
 
 // ============================================================
-// CHARACTER PREVIEW
+// PREVIEW CANVAS
 // ============================================================
-const cCanvas=document.getElementById('charCanvas');
-const cC=cCanvas.getContext('2d');
+const cC=document.getElementById('charCanvas').getContext('2d');
 function renderPrev(){
   cC.clearRect(0,0,170,300);
   const bg=cC.createRadialGradient(85,150,10,85,150,120);
   bg.addColorStop(0,'#0e1820');bg.addColorStop(1,'#05080d');
   cC.fillStyle=bg;cC.fillRect(0,0,170,300);
   cC.save();cC.beginPath();cC.ellipse(85,278,46,8,0,0,Math.PI*2);
-  cC.fillStyle='rgba(79,195,247,.12)';cC.fill();cC.restore();
+  cC.fillStyle='rgba(79,195,247,.1)';cC.fill();cC.restore();
   drawHuman(cC,85,274,82,1,ACC,{state:'idle',pp:0,hf:0,og:true,wp:0});
 }
 
 // ============================================================
-// CANVAS
+// GAME CANVAS & STATE
 // ============================================================
 const canvas=document.getElementById('gc');
 const ctx=canvas.getContext('2d');
 function rsz(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
 rsz();window.addEventListener('resize',rsz);
 
-let gs={},animId=null,timerInt=null,ratioInt=null;
+let gs={},animId=null,timerInt=null,ratioInt=null,rngInt=null;
 const keys={};
-window.addEventListener('keydown',e=>keys[e.code]=true);
-window.addEventListener('keyup',e=>keys[e.code]=false);
+
+// ============================================================
+// CONTROLS — rebindable, saved to localStorage
+// ============================================================
+const DFLT_CTRL={left:'KeyA',right:'KeyD',attack:'Mouse0',jump:'Mouse2'};
+let CTRL=Object.assign({},DFLT_CTRL);
+let bindTarget=null;
+
+function ctrlLabel(c){
+  if(c==='Mouse0')return 'SOL CLICK';
+  if(c==='Mouse1')return 'ORTA CLICK';
+  if(c==='Mouse2')return 'SAĞ CLICK';
+  const m={Space:'BOŞLUK',ArrowLeft:'◀ SOL',ArrowRight:'▶ SAĞ',ArrowUp:'▲ YUKARI',ArrowDown:'▼ AŞAĞI',ShiftLeft:'L.SHIFT',ShiftRight:'R.SHIFT'};
+  return m[c]||c.replace('Key','').replace('Digit','');
+}
+function refreshCtrlUI(){
+  ['left','right','attack','jump'].forEach(a=>{
+    const el=document.getElementById('kb-'+a);
+    if(el)el.textContent=ctrlLabel(CTRL[a]);
+  });
+  const h=document.getElementById('mainHint');
+  if(h)h.innerHTML=`<b>${ctrlLabel(CTRL.left)}/${ctrlLabel(CTRL.right)}</b> HAREKET &nbsp;|&nbsp; <b>${ctrlLabel(CTRL.attack)}</b> SALDIRI &nbsp;|&nbsp; <b>${ctrlLabel(CTRL.jump)}</b> ZIPLAMA`;
+}
+function startBind(action){
+  if(bindTarget){const old=document.getElementById('kb-'+bindTarget);if(old)old.classList.remove('listening');}
+  bindTarget=action;
+  const el=document.getElementById('kb-'+action);
+  if(el){el.textContent='⌨ Bekliyor...';el.classList.add('listening');}
+}
+function finishBind(code){
+  if(!bindTarget)return;
+  CTRL[bindTarget]=code;
+  const el=document.getElementById('kb-'+bindTarget);
+  if(el)el.classList.remove('listening');
+  bindTarget=null;
+  refreshCtrlUI();
+  try{localStorage.setItem('arena_ctrl_v1',JSON.stringify(CTRL));}catch(e){}
+}
+function resetCtrl(){
+  CTRL=Object.assign({},DFLT_CTRL);
+  refreshCtrlUI();
+  try{localStorage.setItem('arena_ctrl_v1',JSON.stringify(CTRL));}catch(e){}
+}
+function loadCtrl(){
+  try{const d=JSON.parse(localStorage.getItem('arena_ctrl_v1')||'null');if(d)Object.assign(CTRL,d);}catch(e){}
+}
+
+// ============================================================
+// MOBILE DETECTION & TOUCH CONTROLS
+// ============================================================
+const IS_TOUCH=('ontouchstart' in window)||navigator.maxTouchPoints>0;
+const mbKeys={left:false,right:false};
+function mbKey(dir,down){mbKeys[dir]=down;}
+function mbAction(action){
+  if(!gs.running||gs.over||gs.intro)return;
+  if(action==='attack')pAtk();
+  if(action==='jump')pJump();
+}
+function setMobileCtrlVisible(v){
+  document.getElementById('mobileCtrl').style.display=v?'block':'none';
+}
+
+window.addEventListener('keydown',e=>{
+  if(bindTarget){e.preventDefault();finishBind(e.code);return;}
+  keys[e.code]=true;
+});
+window.addEventListener('keyup',e=>{keys[e.code]=false;});
+window.addEventListener('mousedown',e=>{
+  if(bindTarget){finishBind('Mouse'+e.button);return;}
+});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('mousedown',e=>{
+  if(bindTarget)return;
   if(!gs.running||gs.over||gs.intro)return;
-  const rev=gs.cfg.isMayg;
-  if(!rev){if(e.button===0)pAtk();if(e.button===2)pJump();}
-  else{if(e.button===2)pAtk();if(e.button===0)pJump();}
+  const rev=gs.cfg&&gs.cfg.isMayg;
+  const atkBtn=CTRL.attack==='Mouse0'?0:CTRL.attack==='Mouse2'?2:1;
+  const jmpBtn=CTRL.jump==='Mouse0'?0:CTRL.jump==='Mouse2'?2:1;
+  if(!rev){if(e.button===atkBtn)pAtk();if(e.button===jmpBtn)pJump();}
+  else{if(e.button===jmpBtn)pAtk();if(e.button===atkBtn)pJump();}
 });
 
-function pJump(){if(gs.P.og){gs.P.vy=gs.jf;gs.P.og=false;gs.P.state='jump';}}
+function pJump(){const P=gs.P;if(P.og){P.vy=gs.jf;P.og=false;P.state='jump';}}
 function pAtk(){
   const P=gs.P,B=gs.B;if(P.acd>0)return;
   P.state='attack';P.st=20;P.acd=28;P.pp=0;
@@ -487,45 +667,106 @@ function pAtk(){
   if(dist<range){
     if(B.dging||!B.og)spk(B.x,B.y-gs.cH*.5*B.sc,'#4fc3f7',6);
     else{
-      B.hp=Math.max(0,B.hp-pDmg());B.state='hit';B.st=12;B.hf=8;
+      const dmg=pDmg();
+      B.hp=Math.max(0,B.hp-dmg);
+      B.state='hit';B.st=12;B.hf=8;
       gs.dft=8;gs.dfs='bot';
-      spk(B.x,B.y-gs.cH*.5*B.sc,'#e74c3c',gs.cfg.isOreo||gs.cfg.isZaman?18:10);hudUp();
+      spk(B.x,B.y-gs.cH*.5*B.sc,'#e74c3c',gs.cfg.isOreo||gs.cfg.isZaman?18:10);
+      hudUp();
     }
   }
 }
+
+// ============================================================
+// BOT AI — COMPLETELY INDEPENDENT OF PLAYER MOVEMENT
+// Uses its own timer, always runs every frame regardless of keys
+// ============================================================
 function botAI(){
   const B=gs.B,P=gs.P,cfg=gs.cfg;
-  const dist=Math.abs(B.x-P.x);B.ait++;
+  const dist=Math.abs(B.x-P.x);
+  B.ait++;
+
+  // Movement toward player — always runs
   if(B.state!=='hit'&&B.state!=='attack'){
-    const dir=P.x<B.x?-1:1;B.face=-dir;
+    const dir=P.x<B.x?-1:1;
+    B.face=-dir;
     const pd=gs.cW*(cfg.isOreo?2.7:2.0);
-    if(dist>pd+10)B.x+=dir*cfg.spd;else if(dist<pd-10)B.x-=dir*cfg.spd;
+    if(dist>pd+10)B.x+=dir*(cfg.isRNG?gs.rng.spd:cfg.spd);
+    else if(dist<pd-10)B.x-=dir*(cfg.isRNG?gs.rng.spd:cfg.spd);
   }
+
+  // Dodge (jump) — always runs
   if(B.dgt>0){B.dgt--;B.dging=B.dgt>5;}
-  if(B.og&&Math.random()<cfg.dge){B.vy=gs.jf*(cfg.isOreo?.85:1);B.og=false;B.state='jump';B.dging=true;B.dgt=30;}
-  if(B.acd<=0&&dist<gs.cW*2.8*B.sc&&B.og&&B.state!=='hit'&&Math.random()<cfg.atk){
+  const dgeChance=cfg.isRNG?gs.rng.dge:cfg.dge;
+  if(B.og&&Math.random()<dgeChance){
+    B.vy=gs.jf*(cfg.isOreo?.85:1);B.og=false;B.state='jump';B.dging=true;B.dgt=30;
+  }
+
+  // Attack — always runs, not blocked by player movement
+  const atkChance=cfg.isRNG?gs.rng.atk:cfg.atk;
+  if(B.acd<=0&&dist<gs.cW*2.8*B.sc&&B.og&&B.state!=='hit'&&Math.random()<atkChance){
     B.state='attack';B.st=20;B.acd=cfg.isOreo||cfg.isZaman?20:38;B.pp=0;
     if(!P.og)spk(P.x,P.y-gs.cH*.5,'#4fc3f7',6);
-    else{P.hp=Math.max(0,P.hp-cfg.dmg);P.state='hit';P.st=14;P.hf=8;gs.dft=10;gs.dfs='player';spk(P.x,P.y-gs.cH*.5,'#e74c3c',10);hudUp();}
+    else{
+      const bdmg=cfg.isRNG?gs.rng.bDmg:cfg.dmg;
+      P.hp=Math.max(0,P.hp-bdmg);
+      P.state='hit';P.st=14;P.hf=8;
+      gs.dft=10;gs.dfs='player';
+      spk(P.x,P.y-gs.cH*.5,'#e74c3c',10);
+      hudUp();
+    }
   }
   const bm=gs.cW*B.sc*.55;B.x=Math.max(bm,Math.min(gs.W-bm,B.x));
 }
+
 function phys(c){
-  if(!c.og){c.vy+=gs.grav;c.y+=c.vy;if(c.y>=gs.gy){c.y=gs.gy;c.vy=0;c.og=true;if(c.state==='jump')c.state='idle';}}
+  if(!c.og){c.vy+=gs.grav;c.y+=c.vy;
+    if(c.y>=gs.gy){c.y=gs.gy;c.vy=0;c.og=true;if(c.state==='jump')c.state='idle';}}
   const m=gs.cW*(c.sc||1)*.5;c.x=Math.max(m,Math.min(gs.W-m,c.x));
 }
+
 function introUp(){
   const P=gs.P,B=gs.B;const sp=8;let done=true;
   if(Math.abs(P.x-P.tx)>sp){P.x+=sp;done=false;}else P.x=P.tx;
   if(Math.abs(B.x-B.tx)>sp){B.x-=sp;done=false;}else B.x=B.tx;
   gs.iT++;P.wp=gs.iT*.26;B.wp=gs.iT*.26;
-  if(done){gs.intro=false;P.state='idle';B.state='idle';spk((P.x+B.x)/2,P.y-gs.cH*.5,'#c9a84c',28);showOv('DÖVÜŞ!','',false);setTimeout(hideOv,900);gs.running=true;startTimer();}
+  if(done){
+    gs.intro=false;P.state='idle';B.state='idle';
+    spk((P.x+B.x)/2,P.y-gs.cH*.5,'#c9a84c',28);
+    showOv('DÖVÜŞ!','',false);setTimeout(hideOv,900);
+    gs.running=true;startTimer();
+  }
 }
-function spk(x,y,col,n){for(let i=0;i<n;i++)gs.pts.push({x,y,vx:(Math.random()-.5)*9,vy:(Math.random()-1.5)*6,l:38+Math.random()*18,ml:56,col,sz:3+Math.random()*4});}
+
+function spk(x,y,col,n){
+  for(let i=0;i<n;i++)
+    gs.pts.push({x,y,vx:(Math.random()-.5)*9,vy:(Math.random()-1.5)*6,l:38+Math.random()*18,ml:56,col,sz:3+Math.random()*4});
+}
 function upPts(){gs.pts=gs.pts.filter(p=>p.l>0);gs.pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.3;p.l--;});}
 
 // ============================================================
-// RING
+// RNG BOSS REROLL
+// ============================================================
+function rngReroll(){
+  if(!gs.cfg||!gs.cfg.isRNG)return;
+  gs.rng={
+    pDmg: Math.floor(Math.random()*50)+3,
+    bDmg: Math.floor(Math.random()*55)+5,
+    bHp:  Math.floor(Math.random()*200)+40,
+    atk:  Math.random()*.08+.003,
+    dge:  Math.random()*.06+.003,
+    spd:  Math.random()*4+0.5,
+  };
+  // Also change bot max HP randomly
+  gs.B.mhp=gs.rng.bHp;
+  gs.B.hp=Math.min(gs.B.hp,gs.rng.bHp);
+  hudUp();
+  const el=document.getElementById('rngInfo');
+  el.textContent=`🎲  SEN: ${gs.rng.pDmg} dmg  |  BOT: ${gs.rng.bDmg} dmg  |  BOT CAN: ${gs.rng.bHp}`;
+}
+
+// ============================================================
+// RING DRAW
 // ============================================================
 function drawRing(){
   const W=gs.W,H=gs.H,gy=gs.gy;
@@ -533,6 +774,7 @@ function drawRing(){
   if(gs.cfg.isRatio){bg.addColorStop(0,'#001a00');bg.addColorStop(1,'#020802');}
   else if(gs.cfg.isMayg){bg.addColorStop(0,'#0d0028');bg.addColorStop(1,'#050010');}
   else if(gs.cfg.isZaman){bg.addColorStop(0,'#1a1a1a');bg.addColorStop(1,'#050505');}
+  else if(gs.cfg.isRNG){bg.addColorStop(0,'#0a0a00');bg.addColorStop(1,'#030303');}
   else{bg.addColorStop(0,'#1c0d04');bg.addColorStop(1,'#050302');}
   ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
   ctx.fillStyle='rgba(0,0,0,.88)';
@@ -561,9 +803,9 @@ function drawRing(){
 }
 
 // ============================================================
-// DRAW HUMAN — key fix: all hat/face coords are HEAD-relative
-// head center is at (0,0) when we're inside c.save/translate(0,-H+hb)
-// R = head radius ≈ W*0.38 horizontally, W*0.43 vertically
+// DRAW HUMAN
+// All hat/face coords are inside c.save/translate(0,-H+hb)
+// Head center = (0,0), head radius ≈ W*0.40 wide, W*0.44 tall
 // ============================================================
 function drawHuman(c,x,y,cH,f,acc,char){
   const sk=SKINS[acc.skin||0];
@@ -573,321 +815,313 @@ function drawHuman(c,x,y,cH,f,acc,char){
   const wp=char.wp||0;
   const lg=isRun?Math.sin(wp)*.42:(!char.og?.38:0);
   const ag=isRun?Math.sin(wp)*.36:0;
-  const hb=isRun?Math.sin(wp)*2.5:(char.state==='idle'?Math.sin(Date.now()*.0028)*1.6:0);
+  const hb=isRun?Math.sin(wp)*2.5:(char.state==='idle'?Math.sin(Date.now()*.0028)*1.5:0);
   const atk=char.state==='attack'?char.pp/15:0;
-  const gl=eqGlove();
+  const gl=eqG();
+  // W = character width unit, H = height
   const W=cH*.44,H=cH;
 
   c.save();c.translate(x,y);c.scale(f,1);
   if(char.hf>0)c.filter='brightness(2.5) saturate(0)';
 
-  // ── BACK ACCESSORIES (drawn behind body) ──
+  // BACK ACCESSORIES
   if(acc.back==='cape'){
     c.save();
-    const cg=c.createLinearGradient(0,-H*.9,0,H*.1);
+    const cg=c.createLinearGradient(0,-H*.9,0,H*.12);
     cg.addColorStop(0,'#7a0000');cg.addColorStop(1,'#3a0000');
     c.fillStyle=cg;
     const sw=isRun?Math.sin(wp)*10:0;
-    c.beginPath();
-    c.moveTo(-W*.3,-H*.84);
-    c.bezierCurveTo(-W*.55+sw,-H*.5,-W*.6+sw,H*.05,-W*.45+sw,H*.1);
-    c.lineTo(W*.45+sw,H*.1);
-    c.bezierCurveTo(W*.6+sw,H*.05,W*.55+sw,-H*.5,W*.3,-H*.84);
-    c.closePath();c.fill();
-    c.strokeStyle='rgba(200,50,50,.2)';c.lineWidth=1;c.stroke();
+    c.beginPath();c.moveTo(-W*.3,-H*.85);
+    c.bezierCurveTo(-W*.6+sw,-H*.5,-W*.62+sw,H*.08,-W*.46+sw,H*.12);
+    c.lineTo(W*.46+sw,H*.12);
+    c.bezierCurveTo(W*.62+sw,H*.08,W*.6+sw,-H*.5,W*.3,-H*.85);
+    c.closePath();c.fill();c.strokeStyle='rgba(200,50,50,.18)';c.lineWidth=1;c.stroke();
     c.restore();
   }
   if(acc.back==='wings'){
     c.save();
     [-1,1].forEach(s=>{
-      const wg=c.createLinearGradient(0,-H*.7,s*W*1.6,-H*.3);
+      const wg=c.createLinearGradient(0,-H*.7,s*W*1.6,-H*.32);
       wg.addColorStop(0,'#7a6040');wg.addColorStop(1,'#4a3820');
       c.fillStyle=wg;
-      c.beginPath();c.moveTo(s*W*.1,-H*.75);
-      c.bezierCurveTo(s*W*.6,-H*.92,s*W*1.5,-H*.6,s*W*1.6,-H*.28);
+      c.beginPath();c.moveTo(s*W*.1,-H*.76);
+      c.bezierCurveTo(s*W*.6,-H*.94,s*W*1.5,-H*.62,s*W*1.62,-H*.28);
       c.bezierCurveTo(s*W*1.3,-H*.1,s*W*.7,-H*.2,s*W*.3,-H*.38);
       c.closePath();c.fill();
-      c.strokeStyle='rgba(100,80,40,.3)';c.lineWidth=1;c.stroke();
     });
     c.restore();
   }
 
-  // ── LEGS ──
-  c.save();c.translate(-W*.17,-H*.34);c.rotate(-lg);
-  c.fillStyle='#18182c';c.fillRect(-W*.13,0,W*.26,H*.38);
-  c.fillStyle='#0f0f1e';c.fillRect(-W*.13,H*.32,W*.28,H*.09);c.restore();
-  c.save();c.translate(W*.17,-H*.34);c.rotate(lg);
-  c.fillStyle='#141428';c.fillRect(-W*.13,0,W*.26,H*.38);
-  c.fillStyle='#0f0f1e';c.fillRect(-W*.13,H*.32,W*.28,H*.09);c.restore();
+  // LEGS
+  c.save();c.translate(-W*.18,-H*.34);c.rotate(-lg);
+  c.fillStyle='#1a1a2e';c.fillRect(-W*.13,0,W*.26,H*.38);
+  c.fillStyle='#101018';c.fillRect(-W*.13,H*.32,W*.3,H*.09);c.restore();
+  c.save();c.translate(W*.18,-H*.34);c.rotate(lg);
+  c.fillStyle='#141425';c.fillRect(-W*.13,0,W*.26,H*.38);
+  c.fillStyle='#101018';c.fillRect(-W*.13,H*.32,W*.3,H*.09);c.restore();
 
-  // female skirt flare
-  if(fem){c.fillStyle=oc.t;c.beginPath();c.ellipse(0,-H*.33,W*.4,H*.06,0,0,Math.PI*2);c.fill();}
+  // Female skirt flare
+  if(fem){c.fillStyle=oc.t;c.beginPath();c.ellipse(0,-H*.32,W*.44,H*.065,0,0,Math.PI*2);c.fill();}
 
-  // ── BODY SKIN ──
-  const bg2=c.createLinearGradient(-W*.36,-H*.86,W*.36,-H*.36);
-  bg2.addColorStop(0,sk.skin);bg2.addColorStop(1,sk.shadow);
-  c.fillStyle=bg2;
-  c.beginPath();c.roundRect(-W*.35,-H*.86,W*.7,H*.54,[W*.1,W*.1,W*.06,W*.06]);c.fill();
+  // BODY — made wider to fill properly
+  const bodyG=c.createLinearGradient(-W*.44,-H*.88,W*.44,-H*.34);
+  bodyG.addColorStop(0,sk.skin);bodyG.addColorStop(1,sk.shd);
+  c.fillStyle=bodyG;
+  c.beginPath();c.roundRect(-W*.42,-H*.88,W*.84,H*.58,[W*.1,W*.1,W*.06,W*.06]);c.fill();
 
-  // ── SINGLET ──
-  const sg=c.createLinearGradient(-W*.3,-H*.84,W*.3,-H*.38);
-  sg.addColorStop(0,oc.t);sg.addColorStop(1,oc.b);
-  c.fillStyle=sg;c.beginPath();c.roundRect(-W*.27,-H*.82,W*.54,H*.5,[W*.08]);c.fill();
-  // shoulder straps
-  c.fillStyle=oc.b;c.globalAlpha=.5;
-  c.fillRect(-W*.15,-H*.82,W*.06,H*.15);c.fillRect(W*.09,-H*.82,W*.06,H*.15);
+  // SINGLET — covers full body width, same size as body
+  const sinG=c.createLinearGradient(-W*.4,-H*.86,W*.4,-H*.36);
+  sinG.addColorStop(0,oc.t);sinG.addColorStop(1,oc.b);
+  c.fillStyle=sinG;
+  // Draw singlet to cover the full body area properly
+  c.beginPath();c.roundRect(-W*.4,-H*.84,W*.8,H*.55,[W*.08]);c.fill();
+
+  // Shoulder straps (narrow strips at top of singlet)
+  c.fillStyle=oc.b;c.globalAlpha=.7;
+  c.fillRect(-W*.18,-H*.84,W*.08,H*.18);
+  c.fillRect(W*.10,-H*.84,W*.08,H*.18);
   c.globalAlpha=1;
-  // fem top detail
-  if(fem){c.fillStyle='rgba(255,255,255,.1)';c.beginPath();c.ellipse(0,-H*.72,W*.14,W*.05,0,0,Math.PI*2);c.fill();}
 
-  // ── BELT ──
-  const blt=c.createLinearGradient(-W*.3,-H*.42,W*.3,-H*.34);
-  blt.addColorStop(0,'#b8921e');blt.addColorStop(.5,'#ddb820');blt.addColorStop(1,'#b8921e');
-  c.fillStyle=blt;c.fillRect(-W*.3,-H*.42,W*.6,H*.1);
-  c.fillStyle='rgba(255,255,255,.22)';c.fillRect(-W*.06,-H*.42,W*.12,H*.05);
+  // Female top decoration
+  if(fem){
+    c.fillStyle='rgba(255,255,255,.12)';
+    c.beginPath();c.ellipse(0,-H*.72,W*.16,W*.06,0,0,Math.PI*2);c.fill();
+  }
 
-  // ── ARMS ──
-  // Right arm (front)
-  c.save();c.translate(W*.3,-H*.76);c.rotate(atk*1.3-.28+ag);
-  c.fillStyle=sk.skin;c.beginPath();c.roundRect(-W*.09,0,W*.18,H*.24,[W*.06]);c.fill();
-  c.translate(0,H*.24);c.fillStyle=sk.shadow;c.beginPath();c.roundRect(-W*.08,0,W*.16,H*.22,[W*.05]);c.fill();
-  // glove
-  const gG=c.createRadialGradient(-W*.03,H*.18,W*.02,0,H*.22,W*.16);
-  gG.addColorStop(0,gl?.s||'#c47a4a');gG.addColorStop(1,gl?.c||'#8B4513');
-  c.fillStyle=gG;c.beginPath();c.ellipse(0,H*.26,W*.15,W*.13,0,0,Math.PI*2);c.fill();
-  c.fillStyle='rgba(255,255,255,.16)';c.beginPath();c.ellipse(-W*.04,H*.2,W*.06,W*.04,-.3,0,Math.PI*2);c.fill();
-  c.restore();
-  // Left arm (back)
-  c.save();c.translate(-W*.3,-H*.76);c.rotate(.28-ag);
-  c.fillStyle=sk.shadow;c.beginPath();c.roundRect(-W*.09,0,W*.18,H*.24,[W*.06]);c.fill();
-  c.translate(0,H*.24);c.beginPath();c.roundRect(-W*.08,0,W*.16,H*.22,[W*.05]);c.fill();
-  c.fillStyle=sk.shadow;c.beginPath();c.ellipse(0,H*.26,W*.13,W*.11,0,0,Math.PI*2);c.fill();
+  // BELT
+  const bltG=c.createLinearGradient(-W*.38,-H*.42,W*.38,-H*.34);
+  bltG.addColorStop(0,'#b8921e');bltG.addColorStop(.5,'#ddb820');bltG.addColorStop(1,'#b8921e');
+  c.fillStyle=bltG;c.fillRect(-W*.4,-H*.42,W*.8,H*.1);
+  c.fillStyle='rgba(255,255,255,.22)';c.fillRect(-W*.07,-H*.42,W*.14,H*.05);
+
+  // RIGHT ARM (front, punching arm)
+  c.save();c.translate(W*.38,-H*.76);c.rotate(atk*1.3-.28+ag);
+  c.fillStyle=sk.skin;c.beginPath();c.roundRect(-W*.1,0,W*.2,H*.25,[W*.07]);c.fill();
+  c.translate(0,H*.25);
+  c.fillStyle=sk.shd;c.beginPath();c.roundRect(-W*.09,0,W*.18,H*.23,[W*.06]);c.fill();
+  // Glove on fist
+  const gG=c.createRadialGradient(-W*.03,H*.18,W*.02,0,H*.22,W*.17);
+  gG.addColorStop(0,gl.s);gG.addColorStop(1,gl.c);
+  c.fillStyle=gG;c.beginPath();c.ellipse(0,H*.27,W*.16,W*.14,0,0,Math.PI*2);c.fill();
+  c.fillStyle='rgba(255,255,255,.16)';c.beginPath();c.ellipse(-W*.04,H*.21,W*.07,W*.045,-.3,0,Math.PI*2);c.fill();
   c.restore();
 
-  // ── NECK ──
-  c.fillStyle=sk.skin;c.beginPath();c.roundRect(-W*.1,-H*.9,W*.2,H*.08,[W*.04]);c.fill();
+  // LEFT ARM (back)
+  c.save();c.translate(-W*.38,-H*.76);c.rotate(.28-ag);
+  c.fillStyle=sk.shd;c.beginPath();c.roundRect(-W*.1,0,W*.2,H*.25,[W*.07]);c.fill();
+  c.translate(0,H*.25);
+  c.fillStyle=sk.shd;c.beginPath();c.roundRect(-W*.09,0,W*.18,H*.23,[W*.06]);c.fill();
+  c.fillStyle=sk.shd;c.beginPath();c.ellipse(0,H*.27,W*.14,W*.12,0,0,Math.PI*2);c.fill();
+  c.restore();
 
-  // ── HEAD — everything head-relative inside this save ──
-  // After translate(0,-H+hb), head center is at canvas origin of this context
-  // Head is roughly ±W*0.38 wide, top at -W*0.43, bottom at +W*0.43
+  // NECK
+  c.fillStyle=sk.skin;c.beginPath();c.roundRect(-W*.11,-H*.91,W*.22,H*.09,[W*.04]);c.fill();
+
+  // ── HEAD (all coords HEAD-relative) ──
+  // Head center at (0,0), radius ≈ W*0.40 wide, W*0.44 tall
   c.save();c.translate(0,-H+hb);
 
-  // Face
-  const fG=c.createRadialGradient(-W*.06,-W*.08,W*.04,0,0,W*.44);
-  fG.addColorStop(0,sk.skin);fG.addColorStop(1,sk.shadow);
-  c.fillStyle=fG;c.beginPath();c.ellipse(0,0,W*(fem?.37:.38),W*(fem?.44:.43),0,0,Math.PI*2);c.fill();
+  // Face oval
+  const fG=c.createRadialGradient(-W*.06,-W*.08,W*.04,0,0,W*.46);
+  fG.addColorStop(0,sk.skin);fG.addColorStop(1,sk.shd);
+  c.fillStyle=fG;
+  c.beginPath();c.ellipse(0,0,W*(fem?.38:.40),W*(fem?.44:.44),0,0,Math.PI*2);c.fill();
 
   // Hair
-  const hc=fem?'#2a0808':'#180800';
-  c.fillStyle=hc;
-  c.beginPath();c.arc(0,-W*.15,W*.38,Math.PI-.06,Math.PI*2+.06);c.fill();
+  c.fillStyle=fem?'#2a0808':'#180800';
+  c.beginPath();c.arc(0,-W*.16,W*.40,Math.PI-.05,Math.PI*2+.05);c.fill();
   if(fem){
-    // long side hair strands — stay within head width
-    c.save();c.translate(-W*.36,-W*.1);
-    c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(-W*.05,W*.3,0,W*.5);c.lineTo(W*.12,W*.5);c.quadraticCurveTo(W*.08,W*.3,W*.06,0);c.closePath();c.fill();
-    c.restore();
-    // fem hair band — sits on hairline
-    c.fillStyle=oc.t;c.fillRect(-W*.38,-W*.26,W*.76,W*.08);
+    // Side hair strands
+    c.save();c.translate(-W*.38,-W*.12);
+    c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(-W*.04,W*.28,0,W*.48);
+    c.lineTo(W*.1,W*.48);c.quadraticCurveTo(W*.06,W*.28,W*.04,0);
+    c.closePath();c.fill();c.restore();
+    // Female hair band at hairline
+    c.fillStyle=oc.t;c.fillRect(-W*.40,-W*.28,W*.80,W*.08);
   } else {
-    c.fillRect(-W*.38,-W*.18,W*.08,W*.26);// sideburn
+    c.fillRect(-W*.40,-W*.18,W*.09,W*.28);// sideburn
   }
 
-  // Beard (male only, lower face)
-  if(acc.face==='beard'&&!fem){
-    c.fillStyle='rgba(30,15,0,.82)';
-    c.beginPath();c.arc(W*.04,W*.18,W*.24,0,Math.PI);c.fill();// chin
-    c.beginPath();c.roundRect(-W*.04,W*.02,W*.2,W*.07,[W*.03]);c.fill();// mustache
-  }
-
-  // Eye (right side = viewer's left when facing right)
-  c.fillStyle='#fff';c.beginPath();c.ellipse(W*.14,-W*.07,W*.1,W*.07,0,0,Math.PI*2);c.fill();
+  // EYE — at x=W*0.14, y=-W*0.07
+  c.fillStyle='#fff';c.beginPath();c.ellipse(W*.14,-W*.07,W*.10,W*.07,0,0,Math.PI*2);c.fill();
   c.fillStyle='#111';c.beginPath();c.ellipse(W*.14,-W*.07,W*.052,W*.052,0,0,Math.PI*2);c.fill();
-  c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.ellipse(W*.17,-W*.1,W*.02,W*.016,0,0,Math.PI*2);c.fill();
+  c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.ellipse(W*.17,-W*.10,W*.02,W*.016,0,0,Math.PI*2);c.fill();
   if(fem){// lashes
     c.strokeStyle='#111';c.lineWidth=1.5;c.lineCap='round';
     for(let i=0;i<4;i++){const ex=W*.06+i*W*.04;c.beginPath();c.moveTo(ex,-W*.14);c.lineTo(ex-W*.005,-W*.185);c.stroke();}
   }
 
-  // Eyebrow — sits at y=-W*0.19
+  // Eyebrow — at y=-W*0.19
   c.strokeStyle='rgba(25,12,0,.85)';c.lineWidth=fem?1.6:2.2;c.lineCap='round';
-  if(char.state==='hit'){c.beginPath();c.moveTo(W*.04,-W*.19);c.quadraticCurveTo(W*.14,-W*.24,W*.24,-W*.18);c.stroke();}
-  else{c.beginPath();c.moveTo(W*.04,-W*.19);c.lineTo(W*.24,-W*.16);c.stroke();}
+  if(char.state==='hit'){c.beginPath();c.moveTo(W*.04,-W*.19);c.quadraticCurveTo(W*.14,-W*.24,W*.25,-W*.17);c.stroke();}
+  else{c.beginPath();c.moveTo(W*.04,-W*.19);c.lineTo(W*.25,-W*.16);c.stroke();}
 
-  // Scar
-  if(acc.face==='scar'){
-    c.strokeStyle='#8a3020';c.lineWidth=2;c.lineCap='round';
-    c.beginPath();c.moveTo(W*.1,-W*.18);c.lineTo(W*.18,W*.05);c.stroke();
-    c.strokeStyle='rgba(255,80,60,.22)';c.lineWidth=3;c.stroke();
-  }
-
-  // Mouth — at y≈+W*0.10
+  // MOUTH — at y=+W*0.10
   c.strokeStyle=fem?'#c06060':'#905030';c.lineWidth=fem?1.5:1.8;c.lineCap='round';
   c.beginPath();
   if(char.state==='hit')c.arc(W*.08,W*.12,W*.08,0,Math.PI);
-  else if(fem)c.arc(W*.08,W*.1,W*.06,Math.PI+.4,-.4);
-  else{c.moveTo(W*.02,W*.1);c.lineTo(W*.2,W*.08);}
+  else if(fem)c.arc(W*.08,W*.10,W*.06,Math.PI+.4,-.4);
+  else{c.moveTo(W*.02,W*.10);c.lineTo(W*.21,W*.08);}
   c.stroke();
-  if(fem){c.fillStyle='rgba(200,50,50,.55)';c.beginPath();c.ellipse(W*.08,W*.1,W*.06,W*.025,0,0,Math.PI*2);c.fill();}
+  if(fem){c.fillStyle='rgba(200,50,50,.52)';c.beginPath();c.ellipse(W*.08,W*.10,W*.06,W*.025,0,0,Math.PI*2);c.fill();}
 
-  // ── FACE ACCESSORIES — centered on face ──
-  if(acc.face==='sunglasses'){
-    // dark lens covering eye area
-    c.fillStyle='rgba(0,0,0,.86)';
-    c.beginPath();c.roundRect(-W*.05,-W*.13,W*.32,W*.14,[W*.05]);c.fill();
-    // blue tint
+  // ── FACE ACCESSORIES ──
+  if(acc.face==='sunglass'){
+    // Wide dark lens covering eye area, x from -W*0.06 to W*0.28, y from -W*0.14 to -W*0.01
+    c.fillStyle='rgba(0,0,0,.88)';
+    c.beginPath();c.roundRect(-W*.06,-W*.14,W*.34,W*.14,[W*.05]);c.fill();
     c.fillStyle='rgba(50,180,255,.15)';
-    c.beginPath();c.roundRect(-W*.03,-W*.11,W*.28,W*.1,[W*.04]);c.fill();
-    // frame
-    c.strokeStyle='#222';c.lineWidth=1.8;c.beginPath();c.roundRect(-W*.05,-W*.13,W*.32,W*.14,[W*.05]);c.stroke();
-    // arm to the left edge of head
-    c.beginPath();c.moveTo(-W*.05,-W*.06);c.lineTo(-W*.38,-W*.04);c.stroke();
+    c.beginPath();c.roundRect(-W*.04,-W*.12,W*.30,W*.10,[W*.04]);c.fill();
+    c.strokeStyle='#111';c.lineWidth=1.8;
+    c.beginPath();c.roundRect(-W*.06,-W*.14,W*.34,W*.14,[W*.05]);c.stroke();
+    // Temple arm going left to edge
+    c.beginPath();c.moveTo(-W*.06,-W*.07);c.lineTo(-W*.40,-W*.05);c.stroke();
   }
   if(acc.face==='glasses'){
-    // single lens (right eye only since character faces right)
+    // Round lens centered on eye
     c.strokeStyle='#4a3010';c.lineWidth=1.8;c.lineCap='round';
     c.beginPath();c.ellipse(W*.14,-W*.07,W*.12,W*.09,0,0,Math.PI*2);c.stroke();
-    c.fillStyle='rgba(150,220,255,.1)';c.beginPath();c.ellipse(W*.14,-W*.07,W*.12,W*.09,0,0,Math.PI*2);c.fill();
-    // arm to edge
-    c.beginPath();c.moveTo(W*.26,-W*.07);c.lineTo(W*.38,-W*.05);c.stroke();
-    // nose bridge towards left
-    c.beginPath();c.moveTo(W*.02,-W*.07);c.lineTo(-W*.04,-W*.08);c.stroke();
+    c.fillStyle='rgba(150,220,255,.08)';
+    c.beginPath();c.ellipse(W*.14,-W*.07,W*.12,W*.09,0,0,Math.PI*2);c.fill();
+    // Temple arms
+    c.beginPath();c.moveTo(W*.26,-W*.07);c.lineTo(W*.40,-W*.05);c.stroke();
+    c.beginPath();c.moveTo(W*.02,-W*.07);c.lineTo(-W*.08,-W*.08);c.stroke();
   }
-  if(acc.face==='mask'){
-    // lower face mask from nose down — y from W*0.01 to W*0.35
+  if(acc.face==='ninja'){
+    // Lower face mask from nose-bottom (W*0.01) to chin (W*0.32)
     c.fillStyle='#111';
-    c.beginPath();c.roundRect(-W*.36,W*.01,W*.72,W*.34,[W*.06]);c.fill();
-    c.strokeStyle='rgba(255,255,255,.07)';c.lineWidth=1;c.stroke();
-    // horizontal texture lines
-    c.strokeStyle='rgba(255,255,255,.06)';c.lineWidth=1;
-    c.beginPath();c.moveTo(-W*.28,W*.12);c.lineTo(W*.28,W*.12);c.stroke();
-    c.beginPath();c.moveTo(-W*.28,W*.22);c.lineTo(W*.28,W*.22);c.stroke();
+    c.beginPath();c.roundRect(-W*.38,W*.01,W*.76,W*.33,[W*.06]);c.fill();
+    c.strokeStyle='rgba(255,255,255,.06)';c.lineWidth=1;c.stroke();
+    // Horizontal weave lines
+    c.strokeStyle='rgba(255,255,255,.05)';c.lineWidth=1;
+    c.beginPath();c.moveTo(-W*.30,W*.12);c.lineTo(W*.30,W*.12);c.stroke();
+    c.beginPath();c.moveTo(-W*.30,W*.22);c.lineTo(W*.30,W*.22);c.stroke();
   }
-  if(acc.face==='eyepatch'){
-    // patch over right eye
+  if(acc.face==='patch'){
+    // Eye patch over eye (W*0.14, -W*0.07)
     c.fillStyle='#0d0d0d';
-    c.beginPath();c.ellipse(W*.14,-W*.07,W*.15,W*.11,0,0,Math.PI*2);c.fill();
-    // leather strap going around both sides of head
+    c.beginPath();c.ellipse(W*.14,-W*.07,W*.15,W*.12,0,0,Math.PI*2);c.fill();
+    // Leather strap going left
     c.strokeStyle='#555';c.lineWidth=2.2;c.lineCap='round';
-    // strap goes left to edge of head
-    c.beginPath();c.moveTo(-W*.01,-W*.07);c.bezierCurveTo(-W*.12,-W*.07,-W*.28,-W*.09,-W*.38,-W*.06);c.stroke();
-    // small shine
-    c.fillStyle='rgba(255,255,255,.07)';c.beginPath();c.ellipse(W*.09,-W*.1,W*.05,W*.03,-.3,0,Math.PI*2);c.fill();
+    c.beginPath();c.moveTo(-W*.01,-W*.07);c.bezierCurveTo(-W*.14,-W*.07,-W*.30,-W*.10,-W*.40,-W*.06);c.stroke();
+    // Shine
+    c.fillStyle='rgba(255,255,255,.06)';c.beginPath();c.ellipse(W*.09,-W*.10,W*.05,W*.03,-.3,0,Math.PI*2);c.fill();
+  }
+  if(acc.face==='scar'){
+    // Diagonal scar through eye area
+    c.strokeStyle='#8a3020';c.lineWidth=2.2;c.lineCap='round';
+    c.beginPath();c.moveTo(W*.08,-W*.20);c.lineTo(W*.20,W*.05);c.stroke();
+    c.strokeStyle='rgba(255,80,60,.2)';c.lineWidth=3.5;
+    c.beginPath();c.moveTo(W*.08,-W*.20);c.lineTo(W*.20,W*.05);c.stroke();
+  }
+  if(acc.face==='tattoo'){
+    // Tribal marks on cheek below eye
+    c.strokeStyle='#1a0830';c.lineWidth=1.5;c.lineCap='round';
+    // 3 parallel curved lines on cheek
+    for(let i=0;i<3;i++){
+      c.beginPath();
+      c.moveTo(W*.20+i*W*.04,W*.04);
+      c.quadraticCurveTo(W*.24+i*W*.04,W*.12,W*.18+i*W*.04,W*.20);
+      c.stroke();
+    }
+    // dot cluster
+    [[-W*.12,W*.05],[-W*.18,W*.12],[-W*.10,W*.18]].forEach(p=>{
+      c.fillStyle='rgba(50,0,80,.6)';
+      c.beginPath();c.arc(p[0],p[1],W*.025,0,Math.PI*2);c.fill();
+    });
   }
 
-  // ── HAT — sits on top of head, above y=-W*0.38 (top of head) ──
-  if(!acc.hat||acc.hat==='none'){
-    // default gold headband across forehead: y from -W*0.08 to +0.02
-    const hb2=c.createLinearGradient(-W*.38,-W*.08,W*.38,-W*.08);
-    hb2.addColorStop(0,'#b8921e');hb2.addColorStop(.5,'#ddb820');hb2.addColorStop(1,'#b8921e');
-    c.fillStyle=hb2;c.fillRect(-W*.38,-W*.08,W*.76,W*.1);
-    c.fillStyle='rgba(255,255,255,.24)';c.fillRect(-W*.06,-W*.08,W*.12,W*.06);
-  }
+  // ── HAT — sits above head top (top of head ≈ -W*0.44) ──
+  // no default headband when hat=none
 
-  if(acc.hat==='headband'){
-    // red band across forehead, sits at y from -W*0.1 to W*0.0
-    c.fillStyle='#c0392b';c.fillRect(-W*.38,-W*.1,W*.76,W*.1);
-    c.fillStyle='rgba(255,255,255,.25)';c.fillRect(-W*.08,-W*.1,W*.16,W*.06);
-    // knot/bow on right side (at x≈W*0.36, y≈-W*0.05)
+  if(acc.hat==='hband'){
+    // Red kafa bandı: sits at y from -W*0.12 to -W*0.02, wider than head
+    c.fillStyle='#c0392b';c.fillRect(-W*.40,-W*.12,W*.80,W*.10);
+    c.fillStyle='rgba(255,255,255,.22)';c.fillRect(-W*.10,-W*.12,W*.20,W*.06);
+    // Bow knot on the right side of head
+    // Center of knot at (W*0.38, -W*0.07) — right edge of head
+    const kx=W*.36,ky=-W*.07;
     c.fillStyle='#a02020';
-    c.beginPath();c.arc(W*.36,-W*.05,W*.07,0,Math.PI*2);c.fill();
+    c.beginPath();c.arc(kx,ky,W*.07,0,Math.PI*2);c.fill();// knot circle
+    // Top loop
     c.fillStyle='#c0392b';
-    // bow flaps
-    c.beginPath();c.moveTo(W*.29,-W*.05);c.lineTo(W*.25,-W*.14);c.lineTo(W*.36,-W*.09);c.closePath();c.fill();
-    c.beginPath();c.moveTo(W*.29,-W*.05);c.lineTo(W*.25,W*.04);c.lineTo(W*.36,-W*.01);c.closePath();c.fill();
-    c.beginPath();c.moveTo(W*.43,-W*.05);c.lineTo(W*.47,-W*.14);c.lineTo(W*.36,-W*.09);c.closePath();c.fill();
-    c.beginPath();c.moveTo(W*.43,-W*.05);c.lineTo(W*.47,W*.04);c.lineTo(W*.36,-W*.01);c.closePath();c.fill();
+    c.beginPath();c.moveTo(kx-W*.03,ky-W*.02);c.bezierCurveTo(kx-W*.06,ky-W*.18,kx+W*.06,ky-W*.18,kx+W*.03,ky-W*.02);c.closePath();c.fill();
+    // Bottom loop
+    c.beginPath();c.moveTo(kx-W*.03,ky+W*.02);c.bezierCurveTo(kx-W*.06,ky+W*.18,kx+W*.06,ky+W*.18,kx+W*.03,ky+W*.02);c.closePath();c.fill();
+    // Left tail
+    c.beginPath();c.moveTo(kx-W*.07,ky);c.lineTo(kx-W*.18,ky-W*.06);c.lineTo(kx-W*.18,ky+W*.06);c.closePath();c.fill();
   }
 
   if(acc.hat==='tophat'){
-    // brim: wide flat oval just above head top (top of head ≈ -W*0.43)
-    const brimY=-W*.44;
+    const brimY=-W*.44;// top of head
     c.fillStyle='#111';
-    c.beginPath();c.ellipse(0,brimY,W*.48,W*.09,0,0,Math.PI*2);c.fill();
-    c.strokeStyle='#2a2a2a';c.lineWidth=1;c.stroke();
-    // cylinder: goes straight up from brim
+    // Brim (wide flat oval)
+    c.beginPath();c.ellipse(0,brimY,W*.50,W*.09,0,0,Math.PI*2);c.fill();
+    c.strokeStyle='#252525';c.lineWidth=1;c.stroke();
+    // Cylinder going up
     c.fillStyle='#0d0d0d';
-    c.beginPath();c.roundRect(-W*.28,brimY-W*.55,W*.56,W*.55,[W*.04,W*.04,0,0]);c.fill();
+    c.beginPath();c.roundRect(-W*.30,brimY-W*.58,W*.60,W*.58,[W*.04,W*.04,0,0]);c.fill();
     c.strokeStyle='#1a1a1a';c.lineWidth=1;c.stroke();
-    // gold ribbon at base of cylinder
-    c.fillStyle='#c9a84c';c.fillRect(-W*.28,brimY-W*.08,W*.56,W*.07);
-    // shine
-    c.fillStyle='rgba(255,255,255,.04)';c.fillRect(-W*.2,brimY-W*.52,W*.08,W*.45);
+    // Gold ribbon at cylinder base
+    c.fillStyle='#c9a84c';c.fillRect(-W*.30,brimY-W*.09,W*.60,W*.07);
+    // Shine strip
+    c.fillStyle='rgba(255,255,255,.04)';c.fillRect(-W*.22,brimY-W*.55,W*.09,W*.47);
   }
 
   if(acc.hat==='crown'){
-    // base sits at top of head: y = -W*0.43
-    const cBase=-W*.43;
+    const base=-W*.44;
     c.fillStyle='#f1c40f';
     c.beginPath();
-    c.moveTo(-W*.3,cBase);
-    c.lineTo(-W*.3,cBase-W*.28);// left side
-    c.lineTo(-W*.16,cBase-W*.14);// left inner
-    c.lineTo(0,cBase-W*.42);// center spike
-    c.lineTo(W*.16,cBase-W*.14);// right inner
-    c.lineTo(W*.3,cBase-W*.28);// right side
-    c.lineTo(W*.3,cBase);
-    c.closePath();c.fill();
+    c.moveTo(-W*.32,base);c.lineTo(-W*.32,base-W*.30);
+    c.lineTo(-W*.17,base-W*.15);c.lineTo(0,base-W*.45);
+    c.lineTo(W*.17,base-W*.15);c.lineTo(W*.32,base-W*.30);
+    c.lineTo(W*.32,base);c.closePath();c.fill();
     c.strokeStyle='#c9a84c';c.lineWidth=1.5;c.stroke();
-    // gems on tips
-    [[0,cBase-W*.38],[-W*.28,cBase-W*.24],[W*.28,cBase-W*.24]].forEach(p=>{
-      c.fillStyle='#e74c3c';c.beginPath();c.arc(p[0],p[1],W*.055,0,Math.PI*2);c.fill();
-      c.fillStyle='rgba(255,200,200,.4)';c.beginPath();c.arc(p[0]-W*.02,p[1]-W*.02,W*.02,0,Math.PI*2);c.fill();
+    [[0,base-W*.40],[-W*.30,base-W*.26],[W*.30,base-W*.26]].forEach(p=>{
+      c.fillStyle='#e74c3c';c.beginPath();c.arc(p[0],p[1],W*.06,0,Math.PI*2);c.fill();
+      c.fillStyle='rgba(255,200,200,.4)';c.beginPath();c.arc(p[0]-W*.02,p[1]-W*.02,W*.022,0,Math.PI*2);c.fill();
     });
   }
 
   if(acc.hat==='helmet'){
-    // dome covers top half of head
     c.fillStyle='#6a6a6a';
-    c.beginPath();c.arc(0,-W*.08,W*.42,Math.PI,0);c.closePath();c.fill();
+    c.beginPath();c.arc(0,-W*.08,W*.44,Math.PI,0);c.closePath();c.fill();
     c.strokeStyle='#888';c.lineWidth=1;c.stroke();
-    // visor band across middle of head
-    c.fillStyle='#444';c.fillRect(-W*.38,-W*.1,W*.76,W*.12);
-    // visor window
-    c.fillStyle='rgba(100,200,255,.3)';
-    c.beginPath();c.roundRect(-W*.28,-W*.08,W*.46,W*.08,[W*.03]);c.fill();
-    c.strokeStyle='rgba(180,220,255,.25)';c.lineWidth=1;c.stroke();
-    // chin straps going down to ~W*0.2
+    c.fillStyle='#444';c.fillRect(-W*.40,-W*.10,W*.80,W*.12);
+    c.fillStyle='rgba(100,200,255,.28)';
+    c.beginPath();c.roundRect(-W*.30,-W*.08,W*.50,W*.08,[W*.025]);c.fill();
+    c.strokeStyle='rgba(180,220,255,.22)';c.lineWidth=1;c.stroke();
     c.strokeStyle='#555';c.lineWidth=2;
-    c.beginPath();c.moveTo(-W*.38,-W*.1);c.lineTo(-W*.34,W*.2);c.stroke();
-    c.beginPath();c.moveTo(W*.38,-W*.1);c.lineTo(W*.34,W*.2);c.stroke();
-    // red mohawk strip on top
+    c.beginPath();c.moveTo(-W*.40,-W*.10);c.lineTo(-W*.36,W*.22);c.stroke();
+    c.beginPath();c.moveTo(W*.40,-W*.10);c.lineTo(W*.36,W*.22);c.stroke();
     c.fillStyle='#e74c3c';
-    for(let i=0;i<5;i++){const hx=(i-2)*W*.1;const ht=W*.18+Math.abs(i-2)*W*.04;c.fillRect(hx-W*.025,-W*.5-ht,W*.05,ht);}
+    for(let i=0;i<5;i++){const hx=(i-2)*W*.10;const ht=W*.20+Math.abs(i-2)*W*.04;c.fillRect(hx-W*.025,-W*.52-ht,W*.05,ht);}
   }
 
   if(acc.hat==='mohawk'){
-    // strip of colored spikes rising from hairline (y≈-W*0.38)
-    const base=-W*.38;
+    const base=-W*.40;
     const mc=['#e74c3c','#e67e22','#f1c40f'];
     for(let i=0;i<6;i++){
-      const hx=(i-2.5)*W*.1;
-      const ht=W*.22+Math.sin(i*.8)*W*.06;
+      const hx=(i-2.5)*W*.11;const ht=W*.24+Math.sin(i*.8)*W*.07;
       c.fillStyle=mc[i%3];
-      c.beginPath();c.moveTo(hx-W*.045,base);c.lineTo(hx,base-ht);c.lineTo(hx+W*.045,base);c.closePath();c.fill();
+      c.beginPath();c.moveTo(hx-W*.047,base);c.lineTo(hx,base-ht);c.lineTo(hx+W*.047,base);c.closePath();c.fill();
     }
-    // dark base strip
-    c.fillStyle='#222';c.fillRect(-W*.36,base,W*.72,W*.07);
+    c.fillStyle='#222';c.fillRect(-W*.38,base,W*.76,W*.07);
   }
 
   if(acc.hat==='beanie'){
-    // beanie covers from top of head down to about -W*0.12
-    const bBase=-W*.12;
+    const bBase=-W*.14;
     c.fillStyle=oc.t;
-    // dome
-    c.beginPath();c.ellipse(0,-W*.28,W*.4,W*.3,0,Math.PI,0);c.fill();
-    // cuff band
-    c.beginPath();c.roundRect(-W*.38,bBase-W*.1,W*.76,W*.12,[W*.04]);c.fill();
-    // stripe texture
+    c.beginPath();c.ellipse(0,-W*.30,W*.42,W*.32,0,Math.PI,0);c.fill();
+    c.beginPath();c.roundRect(-W*.40,bBase-W*.10,W*.80,W*.14,[W*.04]);c.fill();
     c.fillStyle='rgba(255,255,255,.13)';
-    for(let i=0;i<3;i++)c.fillRect(-W*.38,bBase-W*.08+i*W*.04,W*.76,W*.02);
-    // pom on very top
-    c.fillStyle='#fff';c.beginPath();c.arc(0,-W*.58,W*.1,0,Math.PI*2);c.fill();
-    c.fillStyle='rgba(200,200,200,.5)';c.beginPath();c.arc(-W*.03,-W*.61,W*.04,0,Math.PI*2);c.fill();
+    for(let i=0;i<3;i++)c.fillRect(-W*.40,bBase-W*.08+i*W*.045,W*.80,W*.02);
+    c.fillStyle='#fff';c.beginPath();c.arc(0,-W*.62,W*.11,0,Math.PI*2);c.fill();
   }
 
-  c.restore();// end head save
+  c.restore();// end head
   c.filter='none';
-  c.restore();// end main save
+  c.restore();// end main
 }
 
 // ============================================================
@@ -902,14 +1136,11 @@ function drawOreo(c,x,y,cH,f,char){
   const ag=isRun?Math.sin(wp)*.3:0;
   const hb=char.state==='idle'?Math.sin(Date.now()*.003)*1.4:0;
   const atk=char.state==='attack'?char.pp/15:0;
-  // aura
   const au=c.createRadialGradient(0,-H*.5,W*.1,0,-H*.5,W*1.3);
   au.addColorStop(0,'rgba(255,255,255,0)');au.addColorStop(.6,'rgba(255,255,255,.05)');au.addColorStop(1,'rgba(255,255,255,0)');
   c.fillStyle=au;c.beginPath();c.ellipse(0,-H*.5,W*1.3,W*1.3,0,0,Math.PI*2);c.fill();
-  // legs
   c.save();c.translate(-W*.2,-H*.3);c.rotate(-lg);c.fillStyle='#111';c.fillRect(-W*.18,0,W*.36,H*.36);c.fillStyle='#333';c.fillRect(-W*.18,H*.3,W*.4,H*.1);c.restore();
   c.save();c.translate(W*.2,-H*.3);c.rotate(lg);c.fillStyle='#0a0a0a';c.fillRect(-W*.18,0,W*.36,H*.36);c.fillStyle='#2a2a2a';c.fillRect(-W*.18,H*.3,W*.4,H*.1);c.restore();
-  // body
   const bG=c.createLinearGradient(-W*.44,-H*.9,W*.44,-H*.34);bG.addColorStop(0,'#1c1c1c');bG.addColorStop(.5,'#0d0d0d');bG.addColorStop(1,'#060606');
   c.fillStyle=bG;c.beginPath();c.roundRect(-W*.42,-H*.9,W*.84,H*.64,[W*.13]);c.fill();
   c.strokeStyle='#fff';c.lineWidth=3;c.globalAlpha=.65;
@@ -919,23 +1150,20 @@ function drawOreo(c,x,y,cH,f,char){
   c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=1.5;c.beginPath();c.arc(0,-H*.67,W*.19,0,Math.PI*2);c.stroke();
   for(let a=0;a<8;a++){const ra=a*Math.PI/4;c.fillStyle='rgba(255,255,255,.3)';c.fillRect(Math.cos(ra)*W*.1-1.5,-H*.67+Math.sin(ra)*W*.1-1.5,3,3);}
   c.fillStyle='#fff';c.fillRect(-W*.4,-H*.38,W*.8,H*.1);c.fillStyle='#000';c.fillRect(-W*.1,-H*.38,W*.2,H*.06);
-  // RIGHT arm
   c.save();c.translate(W*.42,-H*.82);c.rotate(atk*1.3-.22+ag);
   c.fillStyle='#1a1a1a';c.beginPath();c.roundRect(-W*.12,0,W*.24,H*.26,[W*.07]);c.fill();
   c.translate(0,H*.26);c.fillStyle='#111';c.beginPath();c.roundRect(-W*.11,0,W*.22,H*.24,[W*.06]);c.fill();
   const iG=c.createRadialGradient(-W*.04,H*.2,W*.02,0,H*.24,W*.18);iG.addColorStop(0,'#777');iG.addColorStop(1,'#2a2a2a');
   c.fillStyle=iG;c.beginPath();c.ellipse(0,H*.26,W*.19,W*.17,0,0,Math.PI*2);c.fill();c.restore();
-  // LEFT arm
   c.save();c.translate(-W*.42,-H*.82);c.rotate(.22-ag);
   c.fillStyle='#1c1c1c';c.beginPath();c.roundRect(-W*.12,0,W*.24,H*.26,[W*.07]);c.fill();
   c.translate(0,H*.26);c.fillStyle='#131313';c.beginPath();c.roundRect(-W*.11,0,W*.22,H*.24,[W*.06]);c.fill();
   const iG2=c.createRadialGradient(-W*.04,H*.2,W*.02,0,H*.24,W*.18);iG2.addColorStop(0,'#666');iG2.addColorStop(1,'#222');
   c.fillStyle=iG2;c.beginPath();c.ellipse(0,H*.26,W*.19,W*.17,0,0,Math.PI*2);c.fill();c.restore();
   c.fillStyle='#111';c.beginPath();c.roundRect(-W*.13,-H*.93,W*.26,H*.1,[W*.05]);c.fill();
-  // HEAD
   c.save();c.translate(0,-H+hb);
   const hG=c.createRadialGradient(-W*.08,-W*.08,W*.04,0,0,W*.48);hG.addColorStop(0,'#282828');hG.addColorStop(1,'#0d0d0d');
-  c.fillStyle=hG;c.beginPath();c.ellipse(0,0,W*.44,W*.5,0,0,Math.PI*2);c.fill();
+  c.fillStyle=hG;c.beginPath();c.ellipse(0,0,W*.44,W*.50,0,0,Math.PI*2);c.fill();
   c.fillStyle='rgba(255,255,255,.82)';
   for(let i=0;i<4;i++){const hx=(i-1.5)*W*.18;c.save();c.translate(hx,-W*.46);c.rotate((i-1.5)*.18);c.beginPath();c.moveTo(-W*.04,0);c.lineTo(0,-W*.28);c.lineTo(W*.04,0);c.closePath();c.fill();c.restore();}
   const eG=c.createRadialGradient(W*.15,-W*.06,0,W*.15,-W*.06,W*.14);eG.addColorStop(0,'rgba(255,255,255,.95)');eG.addColorStop(.4,'rgba(200,200,200,.6)');eG.addColorStop(1,'rgba(0,0,0,0)');
@@ -947,138 +1175,92 @@ function drawOreo(c,x,y,cH,f,char){
   if(char.state==='hit')c.arc(W*.06,W*.1,W*.1,0,Math.PI);else{c.moveTo(-W*.04,W*.12);c.lineTo(W*.26,W*.1);}c.stroke();
   const bG2=c.createLinearGradient(-W*.46,-W*.1,W*.46,-W*.1);bG2.addColorStop(0,'#fff');bG2.addColorStop(.5,'#000');bG2.addColorStop(1,'#fff');
   c.fillStyle=bG2;c.fillRect(-W*.46,-W*.1,W*.92,W*.13);
-  c.restore();
-  c.filter='none';c.restore();
+  c.restore();c.filter='none';c.restore();
 }
 
 function drawZaman(c,x,y,cH,f,char){
-  // Identical to human but all white, red eyes
-  const tmpAcc={gender:'male',skin:7,outfit:'white',hat:'none',face:'none',back:'none'};
-  // We'll draw human then overlay red eyes manually
+  const W=cH*.44,H=cH;
   c.save();c.translate(x,y);c.scale(f,1);
   if(char.hf>0)c.filter='brightness(2.5) saturate(0)';
-  const W=cH*.44,H=cH;
   const isRun=char.state==='run',wp=char.wp||0;
   const lg=isRun?Math.sin(wp)*.42:(!char.og?.38:0);
   const ag=isRun?Math.sin(wp)*.36:0;
-  const hb=isRun?Math.sin(wp)*2.5:(char.state==='idle'?Math.sin(Date.now()*.0028)*1.6:0);
+  const hb=char.state==='idle'?Math.sin(Date.now()*.003)*1.5:0;
   const atk=char.state==='attack'?char.pp/15:0;
-  // white aura
   const au=c.createRadialGradient(0,-H*.5,W*.1,0,-H*.5,W*1.5);
   au.addColorStop(0,'rgba(255,255,255,0)');au.addColorStop(.6,'rgba(255,255,255,.07)');au.addColorStop(1,'rgba(255,255,255,0)');
   c.fillStyle=au;c.beginPath();c.ellipse(0,-H*.5,W*1.5,W*1.5,0,0,Math.PI*2);c.fill();
-  // legs white
   c.save();c.translate(-W*.17,-H*.34);c.rotate(-lg);c.fillStyle='#f0f0f0';c.fillRect(-W*.13,0,W*.26,H*.38);c.fillStyle='#e0e0e0';c.fillRect(-W*.13,H*.32,W*.28,H*.09);c.restore();
   c.save();c.translate(W*.17,-H*.34);c.rotate(lg);c.fillStyle='#e8e8e8';c.fillRect(-W*.13,0,W*.26,H*.38);c.fillStyle='#d0d0d0';c.fillRect(-W*.13,H*.32,W*.28,H*.09);c.restore();
-  // body white
-  c.fillStyle='#f5f5f5';c.beginPath();c.roundRect(-W*.35,-H*.86,W*.7,H*.54,[W*.1,W*.1,W*.06,W*.06]);c.fill();
-  c.fillStyle='#eeeeee';c.beginPath();c.roundRect(-W*.27,-H*.82,W*.54,H*.5,[W*.08]);c.fill();
-  c.fillStyle='rgba(200,200,200,.4)';c.fillRect(-W*.15,-H*.82,W*.06,H*.15);c.fillRect(W*.09,-H*.82,W*.06,H*.15);
-  c.fillStyle='#ffffff';c.fillRect(-W*.3,-H*.42,W*.6,H*.1);c.fillStyle='rgba(200,200,200,.5)';c.fillRect(-W*.06,-H*.42,W*.12,H*.05);
-  // arms
-  c.save();c.translate(W*.3,-H*.76);c.rotate(atk*1.3-.28+ag);
+  c.fillStyle='#f5f5f5';c.beginPath();c.roundRect(-W*.35,-H*.86,W*.70,H*.54,[W*.1,W*.1,W*.06,W*.06]);c.fill();
+  c.fillStyle='#eeeeee';c.beginPath();c.roundRect(-W*.33,-H*.84,W*.66,H*.52,[W*.08]);c.fill();
+  c.fillStyle='rgba(200,200,200,.4)';c.fillRect(-W*.15,-H*.84,W*.06,H*.15);c.fillRect(W*.09,-H*.84,W*.06,H*.15);
+  c.fillStyle='#ffffff';c.fillRect(-W*.30,-H*.42,W*.60,H*.10);c.fillStyle='rgba(200,200,200,.5)';c.fillRect(-W*.06,-H*.42,W*.12,H*.05);
+  c.save();c.translate(W*.30,-H*.76);c.rotate(atk*1.3-.28+ag);
   c.fillStyle='#f0f0f0';c.beginPath();c.roundRect(-W*.09,0,W*.18,H*.24,[W*.06]);c.fill();
   c.translate(0,H*.24);c.fillStyle='#e0e0e0';c.beginPath();c.roundRect(-W*.08,0,W*.16,H*.22,[W*.05]);c.fill();
-  const wfG=c.createRadialGradient(-W*.03,H*.18,W*.02,0,H*.22,W*.16);wfG.addColorStop(0,'#fff');wfG.addColorStop(1,'#ccc');
-  c.fillStyle=wfG;c.beginPath();c.ellipse(0,H*.26,W*.15,W*.13,0,0,Math.PI*2);c.fill();c.restore();
-  c.save();c.translate(-W*.3,-H*.76);c.rotate(.28-ag);
+  const wG=c.createRadialGradient(-W*.03,H*.18,W*.02,0,H*.22,W*.16);wG.addColorStop(0,'#fff');wG.addColorStop(1,'#ccc');
+  c.fillStyle=wG;c.beginPath();c.ellipse(0,H*.26,W*.15,W*.13,0,0,Math.PI*2);c.fill();c.restore();
+  c.save();c.translate(-W*.30,-H*.76);c.rotate(.28-ag);
   c.fillStyle='#e8e8e8';c.beginPath();c.roundRect(-W*.09,0,W*.18,H*.24,[W*.06]);c.fill();
   c.translate(0,H*.24);c.fillStyle='#ddd';c.beginPath();c.roundRect(-W*.08,0,W*.16,H*.22,[W*.05]);c.fill();
-  const wfG2=c.createRadialGradient(-W*.03,H*.18,W*.02,0,H*.22,W*.16);wfG2.addColorStop(0,'#fff');wfG2.addColorStop(1,'#bbb');
-  c.fillStyle=wfG2;c.beginPath();c.ellipse(0,H*.26,W*.15,W*.13,0,0,Math.PI*2);c.fill();c.restore();
-  c.fillStyle='#f0f0f0';c.beginPath();c.roundRect(-W*.1,-H*.9,W*.2,H*.08,[W*.04]);c.fill();
-  // HEAD
+  const wG2=c.createRadialGradient(-W*.03,H*.18,W*.02,0,H*.22,W*.16);wG2.addColorStop(0,'#fff');wG2.addColorStop(1,'#bbb');
+  c.fillStyle=wG2;c.beginPath();c.ellipse(0,H*.26,W*.15,W*.13,0,0,Math.PI*2);c.fill();c.restore();
+  c.fillStyle='#f0f0f0';c.beginPath();c.roundRect(-W*.10,-H*.90,W*.20,H*.08,[W*.04]);c.fill();
   c.save();c.translate(0,-H+hb);
-  c.fillStyle='#ffffff';c.beginPath();c.ellipse(0,0,W*.38,W*.43,0,0,Math.PI*2);c.fill();
-  // white hair
-  c.fillStyle='#f0f0f0';c.beginPath();c.arc(0,-W*.15,W*.38,Math.PI-.06,Math.PI*2+.06);c.fill();c.fillRect(-W*.38,-W*.18,W*.08,W*.26);
-  // RED EYES with glow
+  const fG=c.createRadialGradient(-W*.06,-W*.08,W*.04,0,0,W*.44);fG.addColorStop(0,'#ffffff');fG.addColorStop(1,'#e0e0e0');
+  c.fillStyle=fG;c.beginPath();c.ellipse(0,0,W*.40,W*.44,0,0,Math.PI*2);c.fill();
+  c.fillStyle='#f0f0f0';c.beginPath();c.arc(0,-W*.16,W*.40,Math.PI-.05,Math.PI*2+.05);c.fill();c.fillRect(-W*.40,-W*.18,W*.09,W*.28);
   const reG=c.createRadialGradient(W*.14,-W*.07,0,W*.14,-W*.07,W*.16);
   reG.addColorStop(0,'rgba(255,0,0,1)');reG.addColorStop(.5,'rgba(200,0,0,.5)');reG.addColorStop(1,'rgba(255,0,0,0)');
   c.fillStyle=reG;c.beginPath();c.ellipse(W*.14,-W*.07,W*.16,W*.12,0,0,Math.PI*2);c.fill();
   c.fillStyle='#cc0000';c.beginPath();c.ellipse(W*.14,-W*.07,W*.08,W*.07,0,0,Math.PI*2);c.fill();
-  c.fillStyle='rgba(255,150,150,.8)';c.beginPath();c.ellipse(W*.17,-W*.1,W*.022,W*.016,0,0,Math.PI*2);c.fill();
-  // eyebrow white
+  c.fillStyle='rgba(255,150,150,.8)';c.beginPath();c.ellipse(W*.17,-W*.10,W*.022,W*.016,0,0,Math.PI*2);c.fill();
   c.strokeStyle='rgba(220,220,220,.7)';c.lineWidth=2;c.lineCap='round';
-  if(char.state==='hit'){c.beginPath();c.moveTo(W*.04,-W*.19);c.quadraticCurveTo(W*.14,-W*.24,W*.24,-W*.18);c.stroke();}
-  else{c.beginPath();c.moveTo(W*.04,-W*.19);c.lineTo(W*.24,-W*.16);c.stroke();}
-  // mouth white
+  if(char.state==='hit'){c.beginPath();c.moveTo(W*.04,-W*.19);c.quadraticCurveTo(W*.14,-W*.24,W*.25,-W*.17);c.stroke();}
+  else{c.beginPath();c.moveTo(W*.04,-W*.19);c.lineTo(W*.25,-W*.16);c.stroke();}
   c.strokeStyle='rgba(200,200,200,.8)';c.lineWidth=1.8;c.lineCap='round';c.beginPath();
-  if(char.state==='hit')c.arc(W*.08,W*.12,W*.08,0,Math.PI);else{c.moveTo(W*.02,W*.1);c.lineTo(W*.2,W*.08);}c.stroke();
-  // white headband
-  c.fillStyle='rgba(230,230,230,.8)';c.fillRect(-W*.38,-W*.08,W*.76,W*.1);
-  c.restore();
-  c.filter='none';c.restore();
+  if(char.state==='hit')c.arc(W*.08,W*.12,W*.08,0,Math.PI);else{c.moveTo(W*.02,W*.10);c.lineTo(W*.21,W*.08);}c.stroke();
+  c.fillStyle='rgba(230,230,230,.8)';c.fillRect(-W*.40,-W*.09,W*.80,W*.10);
+  c.fillStyle='rgba(255,255,255,.5)';c.fillRect(-W*.06,-W*.09,W*.12,W*.06);
+  c.restore();c.filter='none';c.restore();
 }
 
 function drawRatioBoss(c,x,y,cH,f,char){
-  const sk={skin:'#60cc60',shadow:'#306830'};
-  const acc={gender:'male',skin:0,outfit:'green',hat:'none',face:'none',back:'none'};
-  // use human draw with green skin, then add ☢
+  const botAcc={gender:'male',skin:3,outfit:'green',hat:'none',face:'none',back:'none'};
+  // Draw green human but with glowing green eyes override
   c.save();c.translate(x,y);c.scale(f,1);
   if(char.hf>0)c.filter='brightness(2.5) saturate(0)';
   const W=cH*.44,H=cH;
   const isRun=char.state==='run',wp=char.wp||0;
-  const lg=isRun?Math.sin(wp)*.42:(!char.og?.38:0);
-  const ag=isRun?Math.sin(wp)*.36:0;
-  const hb=isRun?Math.sin(wp)*2.5:(char.state==='idle'?Math.sin(Date.now()*.0028)*1.6:0);
-  const atk=char.state==='attack'?char.pp/15:0;
-  // green aura
+  const hb=isRun?Math.sin(wp)*2.5:(char.state==='idle'?Math.sin(Date.now()*.0028)*1.5:0);
+  // Green aura
   const au=c.createRadialGradient(0,-H*.5,W*.1,0,-H*.5,W*1.2);
   au.addColorStop(0,'rgba(0,255,0,0)');au.addColorStop(.5,'rgba(0,255,0,.05)');au.addColorStop(1,'rgba(0,255,0,0)');
   c.fillStyle=au;c.beginPath();c.ellipse(0,-H*.5,W*1.2,W*1.2,0,0,Math.PI*2);c.fill();
-  c.save();c.translate(-W*.17,-H*.34);c.rotate(-lg);c.fillStyle='#003300';c.fillRect(-W*.13,0,W*.26,H*.38);c.fillStyle='#002200';c.fillRect(-W*.13,H*.32,W*.28,H*.09);c.restore();
-  c.save();c.translate(W*.17,-H*.34);c.rotate(lg);c.fillStyle='#002800';c.fillRect(-W*.13,0,W*.26,H*.38);c.fillStyle='#002200';c.fillRect(-W*.13,H*.32,W*.28,H*.09);c.restore();
-  const bg=c.createLinearGradient(-W*.36,-H*.86,W*.36,-H*.36);bg.addColorStop(0,'#003a00');bg.addColorStop(1,'#001800');
-  c.fillStyle=bg;c.beginPath();c.roundRect(-W*.35,-H*.86,W*.7,H*.54,[W*.1,W*.1,W*.06,W*.06]);c.fill();
-  const sg2=c.createLinearGradient(-W*.3,-H*.84,W*.3,-H*.38);sg2.addColorStop(0,'#005500');sg2.addColorStop(1,'#003300');
-  c.fillStyle=sg2;c.beginPath();c.roundRect(-W*.27,-H*.82,W*.54,H*.5,[W*.08]);c.fill();
-  c.fillStyle='rgba(0,255,0,.4)';c.font=`${W*.35}px sans-serif`;c.textAlign='center';c.fillText('☢',0,-H*.64);c.textAlign='left';
-  c.fillStyle='#00cc00';c.fillRect(-W*.3,-H*.42,W*.6,H*.1);c.fillStyle='rgba(0,0,0,.5)';c.fillRect(-W*.06,-H*.42,W*.12,H*.05);
-  // arms green
-  c.save();c.translate(W*.3,-H*.76);c.rotate(atk*1.3-.28+ag);
-  c.fillStyle='#004400';c.beginPath();c.roundRect(-W*.09,0,W*.18,H*.24,[W*.06]);c.fill();
-  c.translate(0,H*.24);c.fillStyle='#003300';c.beginPath();c.roundRect(-W*.08,0,W*.16,H*.22,[W*.05]);c.fill();
-  const gG=c.createRadialGradient(-W*.03,H*.18,W*.02,0,H*.22,W*.16);gG.addColorStop(0,'#44ff44');gG.addColorStop(1,'#007700');
-  c.fillStyle=gG;c.beginPath();c.ellipse(0,H*.26,W*.15,W*.13,0,0,Math.PI*2);c.fill();c.restore();
-  c.save();c.translate(-W*.3,-H*.76);c.rotate(.28-ag);
-  c.fillStyle='#003800';c.beginPath();c.roundRect(-W*.09,0,W*.18,H*.24,[W*.06]);c.fill();
-  c.translate(0,H*.24);c.fillStyle='#002800';c.beginPath();c.roundRect(-W*.08,0,W*.16,H*.22,[W*.05]);c.fill();
-  const gG2=c.createRadialGradient(-W*.03,H*.18,W*.02,0,H*.22,W*.16);gG2.addColorStop(0,'#33ff33');gG2.addColorStop(1,'#006600');
-  c.fillStyle=gG2;c.beginPath();c.ellipse(0,H*.26,W*.15,W*.13,0,0,Math.PI*2);c.fill();c.restore();
-  c.fillStyle='#004400';c.beginPath();c.roundRect(-W*.1,-H*.9,W*.2,H*.08,[W*.04]);c.fill();
-  // HEAD green
-  c.save();c.translate(0,-H+hb);
-  const fG=c.createRadialGradient(-W*.06,-W*.08,W*.04,0,0,W*.44);fG.addColorStop(0,'#60cc60');fG.addColorStop(1,'#306830');
-  c.fillStyle=fG;c.beginPath();c.ellipse(0,0,W*.38,W*.43,0,0,Math.PI*2);c.fill();
-  c.fillStyle='#1a4420';c.beginPath();c.arc(0,-W*.15,W*.38,Math.PI-.06,Math.PI*2+.06);c.fill();c.fillRect(-W*.38,-W*.18,W*.08,W*.26);
-  // glowing green eyes
-  const egG=c.createRadialGradient(W*.14,-W*.07,0,W*.14,-W*.07,W*.14);egG.addColorStop(0,'rgba(0,255,0,.95)');egG.addColorStop(.5,'rgba(0,200,0,.4)');egG.addColorStop(1,'rgba(0,0,0,0)');
-  c.fillStyle=egG;c.beginPath();c.ellipse(W*.14,-W*.07,W*.14,W*.11,0,0,Math.PI*2);c.fill();
-  c.fillStyle='#006600';c.beginPath();c.ellipse(W*.14,-W*.07,W*.055,W*.055,0,0,Math.PI*2);c.fill();
-  c.fillStyle='rgba(150,255,150,.8)';c.beginPath();c.ellipse(W*.17,-W*.1,W*.02,W*.015,0,0,Math.PI*2);c.fill();
-  c.strokeStyle='#003300';c.lineWidth=2.2;c.lineCap='round';
-  if(char.state==='hit'){c.beginPath();c.moveTo(W*.04,-W*.19);c.quadraticCurveTo(W*.14,-W*.24,W*.24,-W*.18);c.stroke();}
-  else{c.beginPath();c.moveTo(W*.04,-W*.19);c.lineTo(W*.24,-W*.16);c.stroke();}
-  c.strokeStyle='#004400';c.lineWidth=1.8;c.lineCap='round';c.beginPath();
-  if(char.state==='hit')c.arc(W*.08,W*.12,W*.08,0,Math.PI);else{c.moveTo(W*.02,W*.1);c.lineTo(W*.2,W*.08);}c.stroke();
-  c.fillStyle='rgba(0,255,0,.45)';c.font=`${W*.28}px sans-serif`;c.textAlign='center';c.fillText('☢',0,-W*.28);c.textAlign='left';
-  c.fillStyle='#00cc00';c.fillRect(-W*.38,-W*.08,W*.76,W*.1);c.fillStyle='rgba(0,0,0,.4)';c.fillRect(-W*.06,-W*.08,W*.12,W*.06);
+  c.restore();
+  // Use human draw with green skin
+  drawHuman(c,x,y,cH,f,{gender:'male',skin:3,outfit:'green',hat:'none',face:'none',back:'none'},char);
+  // Overlay ☢ on forehead
+  c.save();c.translate(x,y);c.scale(f,1);
+  const W2=cH*.44,H2=cH;const hb2=char.state==='idle'?Math.sin(Date.now()*.0028)*1.5:0;
+  c.save();c.translate(0,-H2+hb2);
+  // Override eye with green glow
+  const egG=c.createRadialGradient(W2*.14,-W2*.07,0,W2*.14,-W2*.07,W2*.14);
+  egG.addColorStop(0,'rgba(0,255,0,.95)');egG.addColorStop(.5,'rgba(0,200,0,.4)');egG.addColorStop(1,'rgba(0,0,0,0)');
+  c.fillStyle=egG;c.beginPath();c.ellipse(W2*.14,-W2*.07,W2*.14,W2*.11,0,0,Math.PI*2);c.fill();
+  c.fillStyle='#006600';c.beginPath();c.ellipse(W2*.14,-W2*.07,W2*.055,W2*.055,0,0,Math.PI*2);c.fill();
+  c.fillStyle='rgba(150,255,150,.8)';c.beginPath();c.ellipse(W2*.17,-W2*.10,W2*.02,W2*.015,0,0,Math.PI*2);c.fill();
+  // ☢ symbol on forehead
+  c.fillStyle='rgba(0,255,0,.45)';c.font=`${W2*.26}px sans-serif`;c.textAlign='center';c.fillText('☢',0,-W2*.30);c.textAlign='left';
   c.restore();c.filter='none';c.restore();
 }
 
 function drawMaygBoss(c,x,y,cH,f,char){
-  const sk={skin:'#c090e0',shadow:'#8050a8'};
+  drawHuman(c,x,y,cH,f,{gender:'male',skin:0,outfit:'purple',hat:'mohawk',face:'none',back:'none'},char);
+  // Overlay purple magic aura
   c.save();c.translate(x,y);c.scale(f,1);
-  if(char.hf>0)c.filter='brightness(2.5) saturate(0)';
-  const W=cH*.44,H=cH;
-  const isRun=char.state==='run',wp=char.wp||0;
-  const lg=isRun?Math.sin(wp)*.42:(!char.og?.38:0);
-  const ag=isRun?Math.sin(wp)*.36:0;
-  const hb=isRun?Math.sin(wp)*2.5:(char.state==='idle'?Math.sin(Date.now()*.0028)*1.6:0);
-  const atk=char.state==='attack'?char.pp/15:0;
-  const t=Date.now()*.001;
-  // purple aura + floating orbs
+  const W=cH*.44,H=cH;const t=Date.now()*.001;
   const au=c.createRadialGradient(0,-H*.5,W*.1,0,-H*.5,W*1.2);
   au.addColorStop(0,'rgba(180,0,255,0)');au.addColorStop(.5,'rgba(180,0,255,.05)');au.addColorStop(1,'rgba(180,0,255,0)');
   c.fillStyle=au;c.beginPath();c.ellipse(0,-H*.5,W*1.2,W*1.2,0,0,Math.PI*2);c.fill();
@@ -1087,106 +1269,157 @@ function drawMaygBoss(c,x,y,cH,f,char){
     const og=c.createRadialGradient(px,py,0,px,py,W*.07);og.addColorStop(0,'rgba(220,100,255,.55)');og.addColorStop(1,'rgba(180,0,255,0)');
     c.fillStyle=og;c.beginPath();c.arc(px,py,W*.07,0,Math.PI*2);c.fill();
   }
-  c.save();c.translate(-W*.17,-H*.34);c.rotate(-lg);c.fillStyle='#1a0040';c.fillRect(-W*.13,0,W*.26,H*.38);c.fillStyle='#100030';c.fillRect(-W*.13,H*.32,W*.28,H*.09);c.restore();
-  c.save();c.translate(W*.17,-H*.34);c.rotate(lg);c.fillStyle='#150035';c.fillRect(-W*.13,0,W*.26,H*.38);c.fillStyle='#100030';c.fillRect(-W*.13,H*.32,W*.28,H*.09);c.restore();
-  const bg=c.createLinearGradient(-W*.36,-H*.86,W*.36,-H*.36);bg.addColorStop(0,'#2a0060');bg.addColorStop(1,'#14003a');
-  c.fillStyle=bg;c.beginPath();c.roundRect(-W*.35,-H*.86,W*.7,H*.54,[W*.1,W*.1,W*.06,W*.06]);c.fill();
-  const sg=c.createLinearGradient(-W*.3,-H*.84,W*.3,-H*.38);sg.addColorStop(0,'#380080');sg.addColorStop(1,'#1e0050');
-  c.fillStyle=sg;c.beginPath();c.roundRect(-W*.27,-H*.82,W*.54,H*.5,[W*.08]);c.fill();
-  c.fillStyle='rgba(220,100,255,.45)';c.font=`${W*.35}px sans-serif`;c.textAlign='center';c.fillText('🔮',0,-H*.64);c.textAlign='left';
-  c.fillStyle='#b400ff';c.fillRect(-W*.3,-H*.42,W*.6,H*.1);c.fillStyle='rgba(255,255,255,.2)';c.fillRect(-W*.06,-H*.42,W*.12,H*.05);
-  // arms purple
-  c.save();c.translate(W*.3,-H*.76);c.rotate(atk*1.3-.28+ag);
-  c.fillStyle='#2a0060';c.beginPath();c.roundRect(-W*.09,0,W*.18,H*.24,[W*.06]);c.fill();
-  c.translate(0,H*.24);c.fillStyle='#1e0050';c.beginPath();c.roundRect(-W*.08,0,W*.16,H*.22,[W*.05]);c.fill();
-  const pg=c.createRadialGradient(-W*.03,H*.18,W*.02,0,H*.22,W*.16);pg.addColorStop(0,'#dd44ff');pg.addColorStop(1,'#7700cc');
-  c.fillStyle=pg;c.beginPath();c.ellipse(0,H*.26,W*.15,W*.13,0,0,Math.PI*2);c.fill();c.restore();
-  c.save();c.translate(-W*.3,-H*.76);c.rotate(.28-ag);
-  c.fillStyle='#240055';c.beginPath();c.roundRect(-W*.09,0,W*.18,H*.24,[W*.06]);c.fill();
-  c.translate(0,H*.24);c.fillStyle='#1a0048';c.beginPath();c.roundRect(-W*.08,0,W*.16,H*.22,[W*.05]);c.fill();
-  const pg2=c.createRadialGradient(-W*.03,H*.18,W*.02,0,H*.22,W*.16);pg2.addColorStop(0,'#cc33ee');pg2.addColorStop(1,'#6600bb');
-  c.fillStyle=pg2;c.beginPath();c.ellipse(0,H*.26,W*.15,W*.13,0,0,Math.PI*2);c.fill();c.restore();
-  c.fillStyle='#9a70b8';c.beginPath();c.roundRect(-W*.1,-H*.9,W*.2,H*.08,[W*.04]);c.fill();
-  // HEAD purple
+  c.filter='none';c.restore();
+}
+
+function drawRNGBoss(c,x,y,cH,f,char){
+  // Random color shifting boss — base human with shifting colors
+  const t=Date.now()*.001;
+  const hue=((t*60)%360);
+  // Create a temporary ACC with random-colored outfit based on time
+  const skinIdx=Math.floor(t*.3)%SKINS.length;
+  const outfitKeys=Object.keys(OUTFITS);
+  const outfitKey=outfitKeys[Math.floor(t*.5)%outfitKeys.length];
+  const hatKeys=['none','tophat','crown','helmet','mohawk','beanie','hband'];
+  const hatKey=hatKeys[Math.floor(t*.4)%hatKeys.length];
+  const rngAcc={gender:'male',skin:skinIdx,outfit:outfitKey,hat:hatKey,face:'none',back:'none'};
+  drawHuman(c,x,y,cH,f,rngAcc,char);
+  // Rainbow aura
+  c.save();c.translate(x,y);c.scale(f,1);
+  const W=cH*.44,H=cH;
+  const au=c.createRadialGradient(0,-H*.5,W*.1,0,-H*.5,W*1.3);
+  const r=Math.round(Math.sin(t)*127+128),g2=Math.round(Math.sin(t+2)*127+128),b=Math.round(Math.sin(t+4)*127+128);
+  au.addColorStop(0,`rgba(${r},${g2},${b},0)`);
+  au.addColorStop(.5,`rgba(${r},${g2},${b},.06)`);
+  au.addColorStop(1,`rgba(${r},${g2},${b},0)`);
+  c.fillStyle=au;c.beginPath();c.ellipse(0,-H*.5,W*1.3,W*1.3,0,0,Math.PI*2);c.fill();
+  // "?" on forehead
+  const hb=char.state==='idle'?Math.sin(Date.now()*.0028)*1.5:0;
   c.save();c.translate(0,-H+hb);
-  const fG=c.createRadialGradient(-W*.06,-W*.08,W*.04,0,0,W*.44);fG.addColorStop(0,'#c090e0');fG.addColorStop(1,'#8050a8');
-  c.fillStyle=fG;c.beginPath();c.ellipse(0,0,W*.38,W*.43,0,0,Math.PI*2);c.fill();
-  c.fillStyle='#3a0080';c.beginPath();c.arc(0,-W*.15,W*.38,Math.PI-.06,Math.PI*2+.06);c.fill();c.fillRect(-W*.38,-W*.18,W*.08,W*.26);
-  const epG=c.createRadialGradient(W*.14,-W*.07,0,W*.14,-W*.07,W*.14);epG.addColorStop(0,'rgba(200,50,255,.95)');epG.addColorStop(.5,'rgba(150,0,200,.4)');epG.addColorStop(1,'rgba(0,0,0,0)');
-  c.fillStyle=epG;c.beginPath();c.ellipse(W*.14,-W*.07,W*.14,W*.11,0,0,Math.PI*2);c.fill();
-  c.fillStyle='#5500aa';c.beginPath();c.ellipse(W*.14,-W*.07,W*.055,W*.055,0,0,Math.PI*2);c.fill();
-  c.fillStyle='rgba(220,150,255,.8)';c.beginPath();c.ellipse(W*.17,-W*.1,W*.02,W*.015,0,0,Math.PI*2);c.fill();
-  c.strokeStyle='#2a0060';c.lineWidth=2.2;c.lineCap='round';
-  if(char.state==='hit'){c.beginPath();c.moveTo(W*.04,-W*.19);c.quadraticCurveTo(W*.14,-W*.24,W*.24,-W*.18);c.stroke();}
-  else{c.beginPath();c.moveTo(W*.04,-W*.19);c.lineTo(W*.24,-W*.16);c.stroke();}
-  c.strokeStyle='#5500aa';c.lineWidth=1.8;c.lineCap='round';c.beginPath();
-  if(char.state==='hit')c.arc(W*.08,W*.12,W*.08,0,Math.PI);else{c.moveTo(W*.02,W*.1);c.lineTo(W*.2,W*.08);}c.stroke();
-  c.fillStyle='rgba(200,100,255,.55)';c.font=`${W*.28}px sans-serif`;c.textAlign='center';c.fillText('⭐',0,-W*.32);c.textAlign='left';
-  c.fillStyle='#7700cc';c.fillRect(-W*.38,-W*.08,W*.76,W*.1);c.fillStyle='rgba(220,100,255,.3)';c.fillRect(-W*.06,-W*.08,W*.12,W*.06);
-  c.restore();c.filter='none';c.restore();
+  c.fillStyle=`rgb(${r},${g2},${b})`;c.font=`bold ${W*.38}px Oswald`;c.textAlign='center';c.fillText('?',0,-W*.25);c.textAlign='left';
+  c.restore();
+  c.filter='none';c.restore();
 }
 
 // ============================================================
-// GAME LOOP
+// START GAME
 // ============================================================
 function startGame(bi){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById('game').style.display='block';
   rsz();
-  const cfg=BOTS[bi];const W=canvas.width,H=canvas.height;
+  let cfg={...BOTS[bi]};
+  const W=canvas.width,H=canvas.height;
   const gy=H*.72,cH=H*.25,cW=cH*.44;
-  gs={over:false,intro:true,running:false,iT:0,cfg,W,H,gy,cH,cW,bi,grav:.65,jf:-15,dft:0,dfs:'',pts:[],ratioTimer:30,
+
+  // RNG boss: randomize values at start
+  let rng={pDmg:12,bDmg:12,bHp:100,atk:.02,dge:.015,spd:2.0};
+  if(cfg.isRNG){
+    rng.pDmg=Math.floor(Math.random()*50)+3;
+    rng.bDmg=Math.floor(Math.random()*55)+5;
+    rng.bHp=Math.floor(Math.random()*200)+40;
+    rng.atk=Math.random()*.08+.003;
+    rng.dge=Math.random()*.06+.003;
+    rng.spd=Math.random()*4+0.5;
+    cfg.hp=rng.bHp;
+  }
+
+  gs={over:false,intro:true,running:false,iT:0,
+    cfg,W,H,gy,cH,cW,bi,grav:.65,jf:-15,dft:0,dfs:'',pts:[],rng,
     P:{x:-cW*3,y:gy,vy:0,og:true,hp:100,mhp:100,face:1,state:'run',st:0,acd:0,hf:0,pp:0,wp:0,tx:W*.22,sc:1.0},
     B:{x:W+cW*3,y:gy,vy:0,og:true,hp:cfg.hp,mhp:cfg.hp,face:-1,state:'run',st:0,acd:0,hf:0,pp:0,wp:0,tx:W*.72,sc:cfg.sc||1.0,dgt:0,dging:false,ait:0},
   };
   document.getElementById('bNameHud').textContent=cfg.name;
-  ['normHpW','ohpW','zhpW','hhpW','mhpW'].forEach(id=>document.getElementById(id).style.display='none');
-  document.getElementById('ratioBar').style.display='none';document.getElementById('ratioTimerHud').style.display='none';
+
+  // Show correct HP bar
+  ['normHpW','ohpW','zhpW','hhpW','mhpW','rngHpW'].forEach(id=>document.getElementById(id).style.display='none');
+  document.getElementById('ratioBar').style.display='none';
+  document.getElementById('ratioTH').style.display='none';
   document.getElementById('maygHint').style.display='none';
+  document.getElementById('rngInfo').style.display='none';
   if(cfg.isOreo)document.getElementById('ohpW').style.display='block';
   else if(cfg.isZaman)document.getElementById('zhpW').style.display='block';
-  else if(cfg.isRatio){document.getElementById('hhpW').style.display='block';document.getElementById('ratioBar').style.display='block';document.getElementById('ratioTimerHud').style.display='block';}
+  else if(cfg.isRatio){document.getElementById('hhpW').style.display='block';document.getElementById('ratioBar').style.display='block';document.getElementById('ratioTH').style.display='block';}
   else if(cfg.isMayg){document.getElementById('mhpW').style.display='block';document.getElementById('maygHint').style.display='block';}
+  else if(cfg.isRNG){document.getElementById('rngHpW').style.display='block';document.getElementById('rngInfo').style.display='block';
+    document.getElementById('rngInfo').textContent=`🎲  SEN: ${gs.rng.pDmg} dmg  |  BOT: ${gs.rng.bDmg} dmg  |  CAN: ${gs.rng.bHp}`;}
   else document.getElementById('normHpW').style.display='block';
-  hudUp();document.getElementById('overlay').style.display='none';
-  cancelAnimationFrame(animId);clearInterval(timerInt);clearInterval(ratioInt);
+
+  hudUp();
+  document.getElementById('overlay').style.display='none';
+  cancelAnimationFrame(animId);clearInterval(timerInt);clearInterval(ratioInt);clearInterval(rngInt);
+  if(IS_TOUCH)setMobileCtrlVisible(true);
   animId=requestAnimationFrame(gFrame);
 }
 
+// ============================================================
+// GAME FRAME
+// ============================================================
 function gFrame(){
   if(!gs.over){
     if(gs.intro)introUp();
     else if(gs.running){
       const P=gs.P,B=gs.B;
-      if(keys['KeyA'])P.x-=2.8;
-      if(keys['KeyD'])P.x+=2.8;
-      if(keys['KeyA']||keys['KeyD'])P.wp=(P.wp||0)+.28;
+
+      // PLAYER MOVEMENT — uses rebindable keys + mobile touch
+      const goL=keys[CTRL.left]||mbKeys.left;
+      const goR=keys[CTRL.right]||mbKeys.right;
+      if(goL)P.x-=3.0;
+      if(goR)P.x+=3.0;
+      if(goL||goR)P.wp=(P.wp||0)+.28;
+      // Clamp player
+      const pm=gs.cW*.5;P.x=Math.max(pm,Math.min(gs.W-pm,P.x));
+
+      // STATE TIMERS
       if(P.st>0){P.st--;if(P.st===0&&P.state!=='jump')P.state='idle';}
       if(B.st>0){B.st--;if(B.st===0&&B.state!=='jump')B.state='idle';}
       if(P.acd>0)P.acd--;if(B.acd>0)B.acd--;
       if(P.hf>0)P.hf--;if(B.hf>0)B.hf--;if(gs.dft>0)gs.dft--;
+
+      // PUNCH ANIMATION
       if(P.state==='attack')P.pp=Math.min(15,P.pp+1);else P.pp=Math.max(0,P.pp-2);
       if(B.state==='attack')B.pp=Math.min(15,B.pp+1);else B.pp=Math.max(0,B.pp-2);
+
+      // FACING
       P.face=P.x<B.x?1:-1;B.face=B.x<P.x?1:-1;
-      phys(P);phys(B);botAI();upPts();
-      const fl=document.getElementById('dmgFlash');
-      if(gs.dft>0){fl.style.background=gs.dfs==='player'?'linear-gradient(to right,rgba(220,30,30,.38),transparent)':'linear-gradient(to left,rgba(220,30,30,.38),transparent)';fl.style.opacity=gs.dft/10;}
-      else fl.style.opacity=0;
-      if(B.hp<=0)endGame(true);if(P.hp<=0)endGame(false);
+
+      // PHYSICS
+      phys(P);phys(B);
+
+      // BOT AI — always runs independently
+      botAI();
+      upPts();
+
+      // DAMAGE FLASH
+      const fl=document.getElementById('dmgF');
+      if(gs.dft>0){
+        fl.style.background=gs.dfs==='player'?'linear-gradient(to right,rgba(220,30,30,.4),transparent)':'linear-gradient(to left,rgba(220,30,30,.4),transparent)';
+        fl.style.opacity=gs.dft/10;
+      }else fl.style.opacity=0;
+
+      if(B.hp<=0)endGame(true);
+      if(P.hp<=0)endGame(false);
     }
   }
-  ctx.clearRect(0,0,gs.W,gs.H);drawRing();
+
+  // DRAW
+  ctx.clearRect(0,0,gs.W,gs.H);
+  drawRing();
   const B=gs.B,P=gs.P,cfg=gs.cfg;
   if(cfg.isOreo)drawOreo(ctx,B.x,B.y,gs.cH*B.sc,B.face,{state:B.state,pp:B.pp,hf:B.hf,og:B.og,wp:B.wp});
   else if(cfg.isZaman)drawZaman(ctx,B.x,B.y,gs.cH*B.sc,B.face,{state:B.state,pp:B.pp,hf:B.hf,og:B.og,wp:B.wp});
   else if(cfg.isRatio)drawRatioBoss(ctx,B.x,B.y,gs.cH*B.sc,B.face,{state:B.state,pp:B.pp,hf:B.hf,og:B.og,wp:B.wp});
   else if(cfg.isMayg)drawMaygBoss(ctx,B.x,B.y,gs.cH*B.sc,B.face,{state:B.state,pp:B.pp,hf:B.hf,og:B.og,wp:B.wp});
+  else if(cfg.isRNG)drawRNGBoss(ctx,B.x,B.y,gs.cH*B.sc,B.face,{state:B.state,pp:B.pp,hf:B.hf,og:B.og,wp:B.wp});
   else drawHuman(ctx,B.x,B.y,gs.cH*B.sc,B.face,{gender:'male',skin:2,outfit:'red',hat:'none',face:'none',back:'none'},{state:B.state,pp:B.pp,hf:B.hf,og:B.og,wp:B.wp});
   drawHuman(ctx,P.x,P.y,gs.cH,P.face,ACC,{state:P.state,pp:P.pp,hf:P.hf,og:P.og,wp:P.wp});
   gs.pts.forEach(p=>{ctx.save();ctx.globalAlpha=p.l/p.ml;ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.sz,0,Math.PI*2);ctx.fill();ctx.restore();});
   animId=requestAnimationFrame(gFrame);
 }
 
+// ============================================================
+// HUD
+// ============================================================
 function hudUp(){
   const P=gs.P,B=gs.B,cfg=gs.cfg;
   document.getElementById('php').style.width=(P.hp/P.mhp*100)+'%';
@@ -1196,64 +1429,126 @@ function hudUp(){
   else if(cfg.isZaman){const f=document.getElementById('zhpF');f.style.width=pct;f.className=B.hp<80?'crit':'';}
   else if(cfg.isRatio){const f=document.getElementById('hhpF');f.style.width=pct;f.className=B.hp<50?'crit':'';}
   else if(cfg.isMayg){const f=document.getElementById('mhpF');f.style.width=pct;f.className=B.hp<45?'crit':'';}
+  else if(cfg.isRNG){document.getElementById('rngHpF').style.width=pct;}
   else{const f=document.getElementById('bhp');f.style.width=pct;f.className='hpF'+(B.hp<30?' low':'');}
 }
 
+// ============================================================
+// TIMER
+// ============================================================
 let timeLeft=60;
 function startTimer(){
   timeLeft=60;document.getElementById('timer').textContent=60;
-  timerInt=setInterval(()=>{timeLeft--;document.getElementById('timer').textContent=timeLeft;if(timeLeft<=0)endGame(gs.P.hp>=gs.B.hp);},1000);
+  timerInt=setInterval(()=>{
+    timeLeft--;document.getElementById('timer').textContent=timeLeft;
+    if(timeLeft<=0)endGame(gs.P.hp>=gs.B.hp);
+  },1000);
+
   if(gs.cfg.isRatio){
-    gs.ratioTimer=30;
-    document.getElementById('ratioFill').style.width='100%';
-    document.getElementById('ratioTimerHud').textContent='☢ 30s';
+    let rt=30;document.getElementById('ratioFill').style.width='100%';document.getElementById('ratioTH').textContent='☢ 30s';
     ratioInt=setInterval(()=>{
       if(!gs.running||gs.over){clearInterval(ratioInt);return;}
-      gs.ratioTimer--;
-      const pct=Math.max(0,gs.ratioTimer/30*100)+'%';
-      document.getElementById('ratioFill').style.width=pct;
-      document.getElementById('ratioTimerHud').textContent='☢ '+Math.max(0,gs.ratioTimer)+'s';
+      rt--;document.getElementById('ratioFill').style.width=Math.max(0,rt/30*100)+'%';
+      document.getElementById('ratioTH').textContent='☢ '+Math.max(0,rt)+'s';
       gs.P.hp=Math.max(0,gs.P.hp-3);hudUp();spk(gs.P.x,gs.P.y-gs.cH*.3,'#00ff00',3);
-      if(gs.ratioTimer<=0||gs.P.hp<=0){clearInterval(ratioInt);endGame(false);}
+      if(rt<=0||gs.P.hp<=0){clearInterval(ratioInt);endGame(false);}
     },1000);
+  }
+
+  if(gs.cfg.isRNG){
+    // Reroll RNG every 4 seconds
+    rngInt=setInterval(()=>{
+      if(!gs.running||gs.over){clearInterval(rngInt);return;}
+      gs.rng.pDmg=Math.floor(Math.random()*50)+3;
+      gs.rng.bDmg=Math.floor(Math.random()*55)+5;
+      gs.rng.bHp=Math.floor(Math.random()*200)+40;
+      gs.rng.atk=Math.random()*.08+.003;
+      gs.rng.dge=Math.random()*.06+.003;
+      gs.rng.spd=Math.random()*4+0.5;
+      gs.B.mhp=gs.rng.bHp;
+      if(gs.B.hp>gs.rng.bHp)gs.B.hp=gs.rng.bHp;
+      hudUp();
+      document.getElementById('rngInfo').textContent=`🎲  SEN: ${gs.rng.pDmg} dmg  |  BOT: ${gs.rng.bDmg} dmg  |  CAN: ${gs.rng.bHp}`;
+    },4000);
   }
 }
 
+// ============================================================
+// END GAME
+// ============================================================
 function endGame(won){
   if(gs.over)return;
-  gs.over=true;gs.running=false;clearInterval(timerInt);clearInterval(ratioInt);cancelAnimationFrame(animId);
+  gs.over=true;gs.running=false;
+  clearInterval(timerInt);clearInterval(ratioInt);clearInterval(rngInt);
+  cancelAnimationFrame(animId);
   setTimeout(()=>{
-    const ot=document.getElementById('ovText');
+    const ot=document.getElementById('ovTxt');
     if(won){
       beaten[gs.bi]=true;money+=gs.cfg.reward;updMoney();
       ot.textContent='GALİP!';ot.style.color='#c9a84c';
       document.getElementById('ovSub').textContent=gs.cfg.name+' yenildi!';
-      document.getElementById('ovReward').textContent='+'+gs.cfg.reward+'💰 ALTIN!';
-      document.getElementById('ovReward').style.display='block';
+      document.getElementById('ovRew').textContent='+'+gs.cfg.reward+'💰 ALTIN!';
+      document.getElementById('ovRew').style.display='block';
       const el=document.createElement('div');el.className='coinEarn';el.textContent='+'+gs.cfg.reward+'💰';
       el.style.cssText='left:50%;top:55%;transform:translateX(-50%);';
       document.getElementById('game').appendChild(el);setTimeout(()=>el.remove(),1500);
-    } else {
+      saveGame();
+    }else{
       ot.textContent='MAĞLUBİYET';ot.style.color='#e74c3c';
-      document.getElementById('ovSub').textContent='Tekrar dene!';document.getElementById('ovReward').style.display='none';
+      document.getElementById('ovSub').textContent='Tekrar dene!';document.getElementById('ovRew').style.display='none';
     }
     document.getElementById('ovBtn').style.display='block';document.getElementById('overlay').style.display='flex';
   },600);
 }
 
+function exitFight(){
+  if(gs.over)return;
+  gs.over=true;gs.running=false;
+  clearInterval(timerInt);clearInterval(ratioInt);clearInterval(rngInt);
+  cancelAnimationFrame(animId);
+  setMobileCtrlVisible(false);
+  document.getElementById('game').style.display='none';
+  goTo('sMain');
+}
+
 function showOv(t,s,btn){
   const ol=document.getElementById('overlay');
-  document.getElementById('ovText').textContent=t;document.getElementById('ovText').style.color='#c9a84c';
-  document.getElementById('ovSub').textContent=s;document.getElementById('ovReward').style.display='none';
+  document.getElementById('ovTxt').textContent=t;document.getElementById('ovTxt').style.color='#c9a84c';
+  document.getElementById('ovSub').textContent=s;document.getElementById('ovRew').style.display='none';
   document.getElementById('ovBtn').style.display=btn?'block':'none';ol.style.display='flex';
 }
 function hideOv(){document.getElementById('overlay').style.display='none';}
 function goMenu(){
-  hideOv();cancelAnimationFrame(animId);clearInterval(timerInt);clearInterval(ratioInt);
+  hideOv();cancelAnimationFrame(animId);clearInterval(timerInt);clearInterval(ratioInt);clearInterval(rngInt);
+  setMobileCtrlVisible(false);
   document.getElementById('game').style.display='none';goTo('sMain');
 }
 
-// init
+// ============================================================
+// INIT
+// ============================================================
+loadCtrl();
+loadGame();
+refreshCtrlUI();
+// Sync skin dots UI with loaded ACC
+(function syncUI(){
+  document.querySelectorAll('.skinDot').forEach((d,i)=>{if(i===ACC.skin)d.classList.add('sel');else d.classList.remove('sel');});
+  ['gender','outfit','hat','face','back'].forEach(cat=>{
+    const row=document.getElementById('acc'+cat.charAt(0).toUpperCase()+cat.slice(1));
+    if(!row)return;
+    const val=ACC[cat];
+    row.querySelectorAll('.cBtn').forEach(btn=>{
+      const bVal=btn.getAttribute('onclick')?.match(/sa\('\w+','(\w+)'/)?.[1];
+      if(bVal===val)btn.classList.add('sel');else btn.classList.remove('sel');
+    });
+  });
+})();
+// Mobile: lock viewport, prevent scroll
+if(IS_TOUCH){
+  document.body.style.overflow='hidden';
+  document.body.style.position='fixed';
+  document.body.style.width='100%';
+}
 renderPrev();updMoney();renderBots();
 </script>
 </body>
